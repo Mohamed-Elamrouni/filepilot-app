@@ -57,6 +57,7 @@ const tools: Tool[] = [
   { id: 'webp-to-png', name: 'WEBP to PNG', desc: 'Convert WEBP images to PNG.', icon: '▧', tag: 'Convert', format: 'image/png', acceptedTypes: ['image/webp'] },
   { id: 'rotate', name: 'Rotate image', desc: 'Rotate an image in 90° steps and save it as PNG.', icon: '⟳', tag: 'Image', format: 'image/png', rotate: true },
   { id: 'crop', name: 'Crop image', desc: 'Center-crop an image to the dimensions you set and save it as PNG.', icon: '⌗', tag: 'Image', format: 'image/png', crop: true, resize: true },
+  { id: 'avif-to-jpg', name: 'AVIF to JPG', desc: 'Convert AVIF images to JPG for wider compatibility.', icon: '◉', tag: 'Convert', format: 'image/jpeg', acceptedTypes: ['image/avif'] },
   { id: 'image-converter', name: 'Image format converter', desc: 'Convert JPG, PNG, WEBP, GIF, or AVIF to your chosen format.', icon: '⇄', tag: 'Convert', format: 'image/webp', chooseOutputFormat: true },
   { id: 'batch-converter', name: 'Batch image converter', desc: 'Convert up to 30 JPG, PNG, WEBP, GIF, or AVIF images to your chosen format.', icon: '▦', tag: 'Batch', format: 'image/webp', chooseOutputFormat: true },
 ];
@@ -133,6 +134,7 @@ const guideLinksByTool: Record<string, string[]> = {
   'image:jpg-to-png': ['jpg-to-png'],
   'image:image-converter': ['avif-to-jpg'],
   'image:batch-converter': ['avif-to-jpg'],
+  'image:avif-to-jpg': ['avif-to-jpg'],
 };
 
 function HelpfulGuideLinks({ kind, id }: { kind: 'pdf' | 'image'; id: string }) {
