@@ -218,6 +218,6 @@ function pdfSeoStaticPages(): Plugin {
 export default defineConfig({
   plugins: [react(), pdfSeoStaticPages()],
   worker: { format: 'es' },
-  optimizeDeps: { include: ['pdf-lib'] },
+  optimizeDeps: { include: ['pdf-lib', '@pdf-lib/fontkit'] },
   build: { target: 'es2022' },
 });
