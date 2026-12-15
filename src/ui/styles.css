@@ -165,3 +165,27 @@ footer{font-size:12px}
 .pdfIndexLinks a{padding:7px 10px;border:1px solid #393644;border-radius:7px;color:#c9c1ef;font-size:12px;text-decoration:none}
 .pdfIndexLinks a:hover{border-color:#8e7bd2;background:#211e2b}
 @media(max-width:600px){.seoContent{width:calc(100% - 28px);margin:28px auto 42px;padding:21px 18px}.seoContent h3{font-size:16px}}
+
+
+/* Static HTML landing content for search crawlers and first paint. */
+.seoLanding{width:min(100% - 40px,920px);margin:42px auto 70px;color:#d8d6e0;line-height:1.75}
+.seoLanding>nav:first-child{margin-bottom:26px;color:#a7a3b4;font-size:13px}
+.seoLanding a{color:#c7baff;text-decoration:none}
+.seoLanding a:hover{text-decoration:underline}
+.seoLanding header{padding:34px 36px;border:1px solid #34313f;border-radius:18px;background:linear-gradient(145deg,#1b1924,#121218)}
+.seoLanding .seoEyebrow{margin:0 0 10px;color:#b9a9ff;font-size:11px;font-weight:750;letter-spacing:1.8px}
+.seoLanding h1{margin:0 0 14px;color:#f6f3ff;font-size:clamp(28px,5vw,42px);line-height:1.14;letter-spacing:-1px}
+.seoLanding .seoLead{max-width:720px;margin:0;color:#c5c1d0;font-size:16px}
+.seoLanding .seoLaunch{display:inline-flex;margin-top:22px;padding:10px 16px;border:1px solid #7465aa;border-radius:9px;background:#282238;color:#eeeaff;font-weight:700}
+.seoLanding>section{margin-top:30px;padding:25px 28px;border:1px solid #302d3a;border-radius:14px;background:#14141b}
+.seoLanding h2{margin:0 0 14px;color:#f0edf8;font-size:22px}
+.seoLanding ol{padding-left:23px;color:#c9c6d2}
+.seoLanding li{padding:4px 0 4px 5px}
+.seoLanding .seoPrivacy{margin-top:26px;padding:14px 17px;border-left:2px solid #8e7bd2;background:#1c1a26;color:#c5c1d0;font-size:14px}
+.seoLanding .seoFaqs{display:grid;gap:9px}
+.seoLanding .seoFaqs details{padding:13px 15px;border:1px solid #353241;border-radius:9px;background:#191820}
+.seoLanding .seoFaqs summary{color:#eeeaf8;font-size:14px;font-weight:650;cursor:pointer}
+.seoLanding .seoFaqs details p{margin:9px 0 0;color:#bcb9c8;font-size:14px}
+.seoLanding .pdfIndexLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.seoLanding .pdfIndexLinks a{padding:7px 10px;border:1px solid #393644;border-radius:7px;color:#c9c1ef;font-size:12px}
+@media(max-width:600px){.seoLanding{width:calc(100% - 28px);margin:25px auto 45px}.seoLanding header{padding:24px 20px}.seoLanding>section{padding:20px 18px}.seoLanding h2{font-size:19px}}
