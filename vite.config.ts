@@ -112,6 +112,7 @@ function pdfSeoStaticPages(): Plugin {
         page = replaceMeta(page, 'property="og:description"', legalPage.description);
         page = page.replace(/<link\s+rel="canonical"[^>]*>/i, '<link rel="canonical" href="' + canonical + '"/>');
         page = page.replace(/\s*<script type="module"[^>]*><\/script>/i, '');
+        page = page.replace(/\s*<link rel="modulepreload"[^>]*>/gi, '');
         const structuredData = {
           '@context': 'https://schema.org',
           '@type': 'WebPage',
