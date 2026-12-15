@@ -9,6 +9,8 @@ const robots = await readFile(join(output, 'robots.txt'), 'utf8');
 const homepage = await readFile(join(output, 'index.html'), 'utf8');
 
 if (!homepage.includes('FilePilot — Free Online PDF')) throw new Error('Homepage SEO title is missing.');
+if (!homepage.includes('<h1>Free online PDF and image tools</h1>')) throw new Error('Pre-rendered homepage content is missing.');
+if (!homepage.includes('href="/pdf/merge/"') || !homepage.includes('href="/image/compress/"')) throw new Error('Homepage tool links are missing.');
 if (!robots.includes('/sitemap.xml')) throw new Error('robots.txt does not reference the sitemap.');
 
 for (const [kind, slugs] of [['pdf', pdfSlugs], ['image', imageSlugs]]) {
@@ -16,7 +18,7 @@ for (const [kind, slugs] of [['pdf', pdfSlugs], ['image', imageSlugs]]) {
     const file = join(output, kind, slug, 'index.html');
     await stat(file);
     const html = await readFile(file, 'utf8');
-    const canonical = 'https://filepilot-app.filepilot.workers.dev/' + kind + '/' + slug;
+    const canonical = 'https://filepilot-app.filepilot.workers.dev/' + kind + '/' + slug + '/';
     if (!html.includes('<h1>')) throw new Error(kind + '/' + slug + ': pre-rendered H1 is missing.');
     if (!html.includes('rel="canonical" href="' + canonical + '"')) throw new Error(kind + '/' + slug + ': canonical URL is missing or incorrect.');
     if (!html.includes('application/ld+json')) throw new Error(kind + '/' + slug + ': structured data is missing.');
