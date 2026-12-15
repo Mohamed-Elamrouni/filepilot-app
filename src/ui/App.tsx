@@ -73,6 +73,152 @@ function dimensionsError(tool: Tool, width: string, height: string) {
   return dimensionFieldError(tool, width, height, 'width') || dimensionFieldError(tool, width, height, 'height');
 }
 
+
+type PdfSeoInfo = {
+  title: string; description: string; intro: string;
+  steps: string[]; faqs: { question: string; answer: string }[];
+};
+const pdfSeoContent: Record<string, PdfSeoInfo> = {
+  merge: {
+    title: 'Merge PDF files online for free',
+    description: 'Combine multiple PDF files into one document in the order you choose. Free, private PDF merger that processes files in your browser.',
+    intro: 'Use FilePilot to merge PDF files online without installing software. Select multiple PDF documents, arrange them in the order you need, and download one combined PDF. Processing happens locally in your browser.',
+    steps: ['Choose the PDF files you want to combine.', 'Arrange the files in the order they should appear.', 'Select the merge option and wait for processing to finish.', 'Download your combined PDF.'],
+    faqs: [
+      { question: 'Can I merge multiple PDF files into one?', answer: 'Yes. Select multiple PDF documents, arrange their order, and create one combined PDF.' },
+      { question: 'Are my PDF files uploaded?', answer: 'No. FilePilot processes selected files locally in your browser; files are not sent to a FilePilot server.' },
+      { question: 'Can I change the order before merging?', answer: 'Yes. Arrange the selected documents before starting the merge so the final PDF follows your preferred order.' }
+    ]
+  },
+  images: {
+    title: 'Convert images to PDF online',
+    description: 'Turn JPG, PNG and WEBP images into a PDF online. Arrange images, choose page fitting, and download a PDF privately in your browser.',
+    intro: 'Create a PDF from pictures with FilePilot. Add JPG, PNG, or WEBP images, arrange them in the order you want, and export them as a single PDF document without uploading your images.',
+    steps: ['Select JPG, PNG, or WEBP images from your device.', 'Arrange the images in the correct order.', 'Choose whether images fit an A4 page or keep their own proportions.', 'Create and download your PDF.'],
+    faqs: [
+      { question: 'Which image formats can I convert to PDF?', answer: 'The Images to PDF tool accepts JPG, PNG, and WEBP images.' },
+      { question: 'Can I turn several pictures into one PDF?', answer: 'Yes. Add multiple images, arrange them, and combine them into one PDF document.' },
+      { question: 'Do the images leave my device?', answer: 'No. Conversion is performed in your browser and the selected files are not uploaded to FilePilot.' }
+    ]
+  },
+  combine: {
+    title: 'Combine images and PDF files online',
+    description: 'Combine PDF documents and JPG, PNG or WEBP images into one PDF. Arrange mixed files and create a single document in your browser.',
+    intro: 'Need to put pictures and PDF documents together? FilePilot lets you select supported images and PDF files, arrange them in the desired order, and export one combined PDF.',
+    steps: ['Select the PDF documents and supported images you need.', 'Arrange all items in the order you want them to appear.', 'Choose the image page-fitting option.', 'Create and download the combined PDF.'],
+    faqs: [
+      { question: 'Can I combine pictures and PDF documents together?', answer: 'Yes. This tool accepts PDF files and JPG, PNG, or WEBP images in the same selection.' },
+      { question: 'Can I choose the order of the files?', answer: 'Yes. Arrange the selected items before creating the final PDF.' },
+      { question: 'Are files uploaded to a server?', answer: 'No. File processing takes place locally in your browser.' }
+    ]
+  },
+  split: {
+    title: 'Split PDF pages online for free',
+    description: 'Split a PDF into separate files using page numbers and ranges. Free online PDF splitter with local browser processing.',
+    intro: 'Extract page groups from a PDF by entering page numbers or ranges. FilePilot creates separate PDF files for the groups you specify, making it easier to organize long documents.',
+    steps: ['Choose the PDF you want to split.', 'Enter page numbers or ranges, such as 1, 3-5.', 'Review the page groups and start processing.', 'Download the resulting PDF files.'],
+    faqs: [
+      { question: 'Can I split a PDF by page ranges?', answer: 'Yes. Enter individual page numbers or ranges to define the groups you want to create.' },
+      { question: 'Can one PDF produce multiple files?', answer: 'Yes. Each selected page group is saved as a separate PDF output.' },
+      { question: 'Is there a file size limit?', answer: 'The current tool accepts one PDF up to 50 MB.' }
+    ]
+  },
+  rotate: {
+    title: 'Rotate PDF pages online',
+    description: 'Rotate PDF pages by 90, 180 or 270 degrees. Adjust all pages or selected pages and download the updated PDF in your browser.',
+    intro: 'Correct pages that appear sideways or upside down. FilePilot can rotate all pages in a PDF or only the page numbers you specify, then create a new downloadable document.',
+    steps: ['Select a PDF document.', 'Choose 90, 180, or 270 degrees of rotation.', 'Optionally enter page numbers or ranges to rotate only selected pages.', 'Process and download the updated PDF.'],
+    faqs: [
+      { question: 'Can I rotate only selected PDF pages?', answer: 'Yes. Enter page numbers or ranges to target selected pages, or leave the selection empty to rotate every page.' },
+      { question: 'Which rotation angles are available?', answer: 'You can rotate pages by 90, 180, or 270 degrees.' },
+      { question: 'Will the original PDF be changed?', answer: 'No. FilePilot creates a new output file; your original file remains on your device.' }
+    ]
+  },
+  extract: {
+    title: 'Extract pages from a PDF online',
+    description: 'Select specific PDF pages or page ranges and save them as a new PDF. Free PDF page extractor with private browser processing.',
+    intro: 'Save only the pages you need from a larger PDF. Enter the page numbers or ranges to extract, and FilePilot creates a new PDF containing those selected pages.',
+    steps: ['Choose the source PDF.', 'Enter the page numbers or ranges you want to keep.', 'Start extraction and wait for the result.', 'Download the new PDF containing your selected pages.'],
+    faqs: [
+      { question: 'Can I extract non-consecutive pages?', answer: 'Yes. Enter individual page numbers and ranges, such as 1, 4, 7-9.' },
+      { question: 'Does extracting pages modify my original file?', answer: 'No. The tool creates a separate PDF output and leaves your source file unchanged.' },
+      { question: 'Are my documents uploaded?', answer: 'No. The extraction runs locally in your browser.' }
+    ]
+  },
+  compress: {
+    title: 'Compress PDF online and reduce file size',
+    description: 'Try to reduce PDF file size online and compare the original and output sizes. Free browser-based PDF compression with private processing.',
+    intro: 'Make a PDF easier to share or store by trying FilePilot PDF compression. Choose a compression level, process the document, and compare the actual output size with the original. Compression results depend on the contents of each PDF, so a smaller file is not guaranteed.',
+    steps: ['Choose a PDF file up to the supported size limit.', 'Select a compression level.', 'Start compression and wait for the result.', 'Compare the original and output sizes, then download the result if it meets your needs.'],
+    faqs: [
+      { question: 'Will compressing every PDF make it smaller?', answer: 'Not always. Some PDFs are already optimized or contain content that cannot be reduced much. FilePilot shows the actual size comparison.' },
+      { question: 'Can I compare the original and compressed sizes?', answer: 'Yes. The result displays the original and output sizes so you can see whether the file became smaller.' },
+      { question: 'Are my PDFs uploaded?', answer: 'No. Compression is performed locally in your browser.' }
+    ]
+  },
+  resize: {
+    title: 'Resize PDF pages online',
+    description: 'Change PDF page dimensions to A4, A3, A5, Letter or Legal. Choose portrait or landscape and create a resized PDF in your browser.',
+    intro: 'Adjust PDF page dimensions to a standard paper size for printing or sharing. FilePilot supports A4, A3, A5, Letter, and Legal sizes in portrait or landscape orientation.',
+    steps: ['Select a PDF document.', 'Choose the target paper size.', 'Select portrait or landscape orientation.', 'Process and download the resized PDF.'],
+    faqs: [
+      { question: 'Which PDF page sizes are supported?', answer: 'The tool supports A4, A3, A5, Letter, and Legal page sizes.' },
+      { question: 'Can I choose landscape orientation?', answer: 'Yes. Choose either portrait or landscape for the target page size.' },
+      { question: 'Will the resized PDF keep editable text?', answer: 'The current resize process rasterizes page appearance, so text in the resulting pages may not remain selectable or editable.' }
+    ]
+  },
+  'to-text': {
+    title: 'Convert PDF to text online',
+    description: 'Extract selectable text from a PDF and copy or download it as a text file. Browser-based PDF to text converter.',
+    intro: 'Turn text-based PDF documents into reusable text. FilePilot reads selectable text from PDF pages and lets you copy or download the extracted result. Scanned image-only pages require OCR, which this tool does not currently provide.',
+    steps: ['Select a text-based PDF document.', 'Start text extraction.', 'Review the extracted text page by page.', 'Copy the text or download it as a TXT file.'],
+    faqs: [
+      { question: 'Can this tool read scanned PDFs?', answer: 'No. The current PDF to Text tool extracts selectable text and does not include optical character recognition (OCR) for scanned image-only pages.' },
+      { question: 'Can I download the extracted text?', answer: 'Yes. You can copy the extracted text or download it as a plain text file.' },
+      { question: 'Are my PDF files sent to a server?', answer: 'No. Text extraction takes place locally in your browser.' }
+    ]
+  },
+  'to-pdf': {
+    title: 'Convert text to PDF online',
+    description: 'Create a PDF from typed or pasted text. Choose A4 or Letter page size and font size, then download your document.',
+    intro: 'Create a simple PDF document from text you type or paste. FilePilot automatically flows longer text across pages and supports English and Arabic text with its bundled font.',
+    steps: ['Type or paste your text into the editor.', 'Choose A4 or Letter page size.', 'Set the font size for your document.', 'Create and download your PDF.'],
+    faqs: [
+      { question: 'Can I create a PDF from copied text?', answer: 'Yes. Paste text into the editor, choose page settings, and generate a PDF.' },
+      { question: 'Does Text to PDF support Arabic?', answer: 'Yes. The bundled font supports Arabic and English text. Some less common characters outside the font may not be supported.' },
+      { question: 'Can long text continue onto new pages?', answer: 'Yes. Long text automatically flows onto additional pages.' }
+    ]
+  }
+};
+
+function PdfSeoContent({ tool }: { tool: PdfTool }) {
+  const info = pdfSeoContent[tool.id];
+  if (!info) return null;
+  return (
+    <section className="seoContent" aria-labelledby="seo-tool-heading">
+      <h2 id="seo-tool-heading">{info.title}</h2>
+      <p>{info.intro}</p>
+      <h3>How to use {tool.name}</h3>
+      <ol>{info.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+      <h3>Frequently asked questions</h3>
+      <div className="seoFaqs">{info.faqs.map((faq) => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
+      <p className="seoPrivacy">Privacy: your selected files are processed in your browser. FilePilot does not upload or store your source documents.</p>
+      <a href="/">Explore all free FilePilot tools</a>
+    </section>
+  );
+}
+
+function updateMeta(selector: string, attribute: string, value: string) {
+  let element = document.head.querySelector<HTMLMetaElement>(selector);
+  if (!element) {
+    element = document.createElement('meta');
+    const [key, keyValue] = selector.match(/\[(name|property)="([^"]+)"\]/)?.slice(1) ?? [];
+    if (key && keyValue) element.setAttribute(key, keyValue);
+    document.head.appendChild(element);
+  }
+  element.setAttribute(attribute, value);
+}
+
 export default function App() {
   const [selected, setSelected] = useState<Tool | null>(null);
   const [selectedPdf, setSelectedPdf] = useState<PdfTool | null>(() => pdfToolFromPath(window.location.pathname));
@@ -91,6 +237,46 @@ export default function App() {
   const [drag, setDrag] = useState(false);
   const [dimensionsChecked, setDimensionsChecked] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const info = selectedPdf ? pdfSeoContent[selectedPdf.id] : null;
+    const pageTitle = info ? info.title + ' | FilePilot' : 'FilePilot — Free Online PDF & Image Tools';
+    const pageDescription = info?.description ?? 'Free online PDF and image tools. Merge, split, compress and convert PDF files, or compress and resize images. Private processing in your browser.';
+    document.title = pageTitle;
+    updateMeta('meta[name="description"]', 'content', pageDescription);
+    updateMeta('meta[property="og:title"]', 'content', pageTitle);
+    updateMeta('meta[property="og:description"]', 'content', pageDescription);
+    updateMeta('meta[name="twitter:card"]', 'content', 'summary');
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = 'https://filepilot-app.filepilot.workers.dev' + (selectedPdf ? '/pdf/' + selectedPdf.id : '/');
+    document.getElementById('filepilot-seo-schema')?.remove();
+    const schema = document.createElement('script');
+    schema.id = 'filepilot-seo-schema';
+    schema.type = 'application/ld+json';
+    schema.textContent = JSON.stringify(info ? {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'FilePilot ' + selectedPdf!.name,
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any',
+      description: info.description,
+      url: canonical.href,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+    } : {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'FilePilot',
+      url: 'https://filepilot-app.filepilot.workers.dev/',
+      description: pageDescription
+    });
+    document.head.appendChild(schema);
+    return () => { schema.remove(); };
+  }, [selectedPdf]);
 
   useEffect(() => {
     const syncPdfRoute = () => setSelectedPdf(pdfToolFromPath(window.location.pathname));
@@ -262,11 +448,14 @@ export default function App() {
       </header>
       <main>
         {selectedPdf ? (
-          <Suspense fallback={<section className="workspace"><p role="status">Loading PDF tools…</p></section>}>
-            {['compress', 'resize', 'to-text', 'to-pdf'].includes(selectedPdf.id)
-              ? <PdfAdvancedWorkspace key={selectedPdf.id} tool={selectedPdf} onBack={backToPdfTools} />
-              : <PdfWorkspace key={selectedPdf.id} tool={selectedPdf} onBack={backToPdfTools} />}
-          </Suspense>
+          <>
+            <Suspense fallback={<section className="workspace"><p role="status">Loading PDF tools…</p></section>}>
+              {['compress', 'resize', 'to-text', 'to-pdf'].includes(selectedPdf.id)
+                ? <PdfAdvancedWorkspace key={selectedPdf.id} tool={selectedPdf} onBack={backToPdfTools} />
+                : <PdfWorkspace key={selectedPdf.id} tool={selectedPdf} onBack={backToPdfTools} />}
+            </Suspense>
+            <PdfSeoContent tool={selectedPdf} />
+          </>
         ) : active ? (
           <section className="workspace">
             <button className="back" onClick={goBackToTools}>← Go back to tools</button>
