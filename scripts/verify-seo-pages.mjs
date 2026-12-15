@@ -35,4 +35,4 @@ for (const [kind, slugs] of [['pdf', pdfSlugs], ['image', imageSlugs]]) {
     if (!sitemap.includes('<loc>' + canonical + '</loc>')) throw new Error(kind + '/' + slug + ': URL is missing from sitemap.');
   }
 }
-console.log('SEO build verification passed: homepage, ' + pdfSlugs.length + ' PDF pages and ' + imageSlugs.length + ' image pages are present.');
+console.log('SEO build verification passed: homepage, ' + pdfSlugs.length + ' PDF pages and ' + imageSlugs.length + ' image pages and 3 legal pages are present.');
