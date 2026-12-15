@@ -18,7 +18,7 @@ for (const slug of ['about', 'privacy', 'terms']) {
   const html = await readFile(file, 'utf8');
   const canonical = 'https://filepilot-app.filepilot.workers.dev/' + slug + '/';
   if (!html.includes('rel="canonical" href="' + canonical + '"')) throw new Error(slug + ': canonical URL is missing or incorrect.');
-  if (/<script type="module"/i.test(html)) throw new Error(slug + ': informational page should not load the application bundle.');
+  if (/<script type="module"|rel="modulepreload"/i.test(html)) throw new Error(slug + ': informational page should not load the application bundle.');
   if (!sitemap.includes('<loc>' + canonical + '</loc>')) throw new Error(slug + ': URL is missing from sitemap.');
 }
 
