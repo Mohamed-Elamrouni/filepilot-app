@@ -143,7 +143,7 @@ function pdfSeoStaticPages(): Plugin {
         const toolLinks = pdfTools.map((item) =>
           '<a href="/pdf/' + item.id + '/">' + escapeHtml(item.name) + '</a>'
         ).join('');
-        const relatedGuideSlugs: Record<string, string[]> = { compress: ['reduce-pdf-size'], 'to-text': ['pdf-to-text'] };
+        const relatedGuideSlugs: Record<string, string[]> = { compress: ['reduce-pdf-size'], 'to-text': ['pdf-to-text'], images: ['png-to-pdf'] };
         const relatedGuideLinks = (relatedGuideSlugs[tool.id] ?? []).map((slug) => {
           const guide = seoGuides.find((item) => item.slug === slug);
           return guide ? '<a href="/guides/' + guide.slug + '/">' + escapeHtml(guide.title) + '</a>' : '';
