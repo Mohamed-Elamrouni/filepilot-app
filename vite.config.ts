@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { pdfTools } from './src/core/pdf/types.ts';
 import { pdfSeoContent } from './src/core/pdf/seo-content.ts';
 import { imageSeoContent } from './src/core/image/seo-content.ts';
+import { seoGuides } from './src/core/seo-guides.ts';
 
 const siteUrl = 'https://filepilot-app.filepilot.workers.dev';
 
@@ -12,10 +13,11 @@ const legalPages = [
   {
     slug: 'about',
     title: 'About FilePilot',
-    description: 'Learn about FilePilot, a collection of free browser-based PDF and image tools designed for simple, private file processing.',
-    body: '<p>FilePilot is a collection of free online tools for common PDF and image tasks. The goal is to make everyday file work straightforward, with no software installation and no account required.</p>' +
-      '<h2>What you can do</h2><p>Use FilePilot to merge, split, rotate, resize and convert PDF documents, or compress, resize, crop, rotate and convert images.</p>' +
-      '<h2>Privacy by design</h2><p>FilePilot tools process selected files locally in your browser. The tools do not upload your source files to FilePilot for processing.</p>' +
+    description: 'Discover FilePilot: free browser-based tools for compressing, converting and organizing PDF files and images, with practical guides and local file processing.',
+    body: '<p>FilePilot is a browser-first collection of free tools for everyday PDF and image tasks. It is designed for people who need to prepare a document or image quickly, without installing desktop software or creating an account.</p>' +
+      '<h2>PDF and image tools</h2><p>PDF tools help you merge documents, combine PDFs with supported images, split files, extract or rotate pages, resize page dimensions, optimize PDF structure, extract selectable text and create a PDF from typed text. Image tools help you compress, resize, crop, rotate and convert JPG, PNG, WEBP, GIF and AVIF files to supported output formats.</p>' +
+      '<h2>How FilePilot handles files</h2><p>Selected files are processed locally in your browser. FilePilot does not upload source files to its servers for processing. Your browser still needs enough memory and support for the selected file format, and the current PDF file limit is 50 MB.</p>' +
+      '<h2>Practical help</h2><p>FilePilot also publishes step-by-step guides explaining format differences, transparency, PDF optimization and text extraction so you can choose the right operation before changing an original file.</p>' +
       '<h2>Feedback and support</h2><p>For bug reports, suggestions or questions about the project, visit the <a href="https://github.com/Mohamed-Elamrouni/filepilot-app/issues">FilePilot project issue page</a>.</p>'
   },
   {
@@ -32,7 +34,7 @@ const legalPages = [
   {
     slug: 'terms',
     title: 'Terms of Use',
-    description: 'Read the terms for using FilePilot free online PDF and image tools.',
+    description: 'Review the terms and limitations for using FilePilot free online PDF and image tools, including file handling, browser support and generated results.',
     body: '<p>By using FilePilot, you agree to use the website and its tools lawfully and responsibly.</p>' +
       '<h2>Use of the tools</h2><p>FilePilot provides browser-based utilities for PDF and image processing. You are responsible for ensuring that you have the right to use the files you select and that your use complies with applicable laws.</p>' +
       '<h2>Results and limitations</h2><p>Processing results depend on the source files, browser capabilities and selected settings. Some operations may not reduce file size or preserve every feature of the original document. Review important outputs before relying on them.</p>' +
@@ -81,6 +83,7 @@ function pdfSeoStaticPages(): Plugin {
       const imageHomeLinks = Object.entries(imageSeoContent).map(([slug, info]) =>
         '<a href="/image/' + slug + '/">' + escapeHtml(info.name) + '</a>'
       ).join('');
+      const guideHomeLinks = seoGuides.map((guide) => '<a href="/guides/' + guide.slug + '/">' + escapeHtml(guide.title) + '</a>').join('');
       const homepageBody = '<main class="seoLanding"><header><p class="seoEyebrow">YOUR FILES, HANDLED.</p>' +
         '<h1>Free online PDF and image tools</h1>' +
         '<p class="seoLead">Merge, split, compress and convert PDF files. Compress, resize, crop, rotate and convert images with free browser-based tools. Your files stay on your device.</p></header>' +
@@ -88,7 +91,8 @@ function pdfSeoStaticPages(): Plugin {
         '<nav class="pdfIndexLinks" aria-label="All PDF tools">' + pdfHomeLinks + '</nav></section>' +
         '<section><h2>Free image tools</h2><p>Prepare images for websites, documents and sharing. Convert formats, adjust dimensions and process multiple images.</p>' +
         '<nav class="pdfIndexLinks" aria-label="All image tools">' + imageHomeLinks + '</nav></section>' +
-        '<p class="seoPrivacy">Free tools with local browser processing. FilePilot does not upload or store your source files.</p>' + legalNav + '</main>';
+        '<section><h2>File help guides</h2><p>Clear explanations for common file tasks, including image format changes, AVIF compatibility, PDF size reduction and extracting text from documents.</p><nav class="pdfIndexLinks" aria-label="File help guides">' + guideHomeLinks + '</nav></section>' +
+        '<p class="seoPrivacy">Free tools with local browser processing. FilePilot does not upload or store your source files. Browser and file-size limits can affect which files are supported.</p>' + legalNav + '</main>';
       let homepage = template.replace('<div id="root"></div>', '<div id="root">' + homepageBody + '</div>');
       const homeSchema = {
         '@context': 'https://schema.org',
@@ -139,11 +143,17 @@ function pdfSeoStaticPages(): Plugin {
         const toolLinks = pdfTools.map((item) =>
           '<a href="/pdf/' + item.id + '/">' + escapeHtml(item.name) + '</a>'
         ).join('');
+        const relatedGuideSlugs: Record<string, string[]> = { compress: ['reduce-pdf-size'], 'to-text': ['pdf-to-text'] };
+        const relatedGuideLinks = (relatedGuideSlugs[tool.id] ?? []).map((slug) => {
+          const guide = seoGuides.find((item) => item.slug === slug);
+          return guide ? '<a href="/guides/' + guide.slug + '/">' + escapeHtml(guide.title) + '</a>' : '';
+        }).join('');
         const body = '<main class="seoLanding"><nav aria-label="Breadcrumb"><a href="/">FilePilot home</a> / ' + escapeHtml(tool.name) + '</nav>' +
           '<header><p class="seoEyebrow">FREE ONLINE PDF TOOL</p><h1>' + escapeHtml(info.title) + '</h1><p class="seoLead">' + escapeHtml(info.intro) + '</p>' +
           '<a class="seoLaunch" href="#app">Open ' + escapeHtml(tool.name) + ' tool</a></header>' +
           '<section><h2>How to use ' + escapeHtml(tool.name) + '</h2><ol>' + stepsHtml + '</ol></section>' +
           '<section><h2>Frequently asked questions</h2><div class="seoFaqs">' + faqHtml + '</div></section>' +
+          (relatedGuideLinks ? '<section><h2>Helpful guides</h2><nav class="pdfIndexLinks" aria-label="Helpful guides">' + relatedGuideLinks + '</nav></section>' : '') +
           '<section><h2>More free PDF tools</h2><nav class="pdfIndexLinks" aria-label="More PDF tools">' + toolLinks + '</nav></section>' +
           '<p class="seoPrivacy">Your selected files are processed locally in your browser. FilePilot does not upload or store your source documents.</p>' +
           '<div id="app" class="seoAppAnchor"></div>' + legalNav + '</main>';
@@ -180,11 +190,17 @@ function pdfSeoStaticPages(): Plugin {
         const toolLinks = Object.entries(imageSeoContent).map(([itemSlug, item]) =>
           '<a href="/image/' + itemSlug + '/">' + escapeHtml(item.name) + '</a>'
         ).join('');
+        const relatedGuideSlugs: Record<string, string[]> = { 'png-to-jpg': ['png-to-jpg'], 'jpg-to-png': ['jpg-to-png'], 'image-converter': ['avif-to-jpg'], 'batch-converter': ['avif-to-jpg'] };
+        const relatedGuideLinks = (relatedGuideSlugs[slug] ?? []).map((guideSlug) => {
+          const guide = seoGuides.find((item) => item.slug === guideSlug);
+          return guide ? '<a href="/guides/' + guide.slug + '/">' + escapeHtml(guide.title) + '</a>' : '';
+        }).join('');
         const body = '<main class="seoLanding"><nav aria-label="Breadcrumb"><a href="/">FilePilot home</a> / ' + escapeHtml(info.name) + '</nav>' +
           '<header><p class="seoEyebrow">FREE ONLINE IMAGE TOOL</p><h1>' + escapeHtml(info.title) + '</h1><p class="seoLead">' + escapeHtml(info.intro) + '</p>' +
           '<a class="seoLaunch" href="#app">Open ' + escapeHtml(info.name) + ' tool</a></header>' +
           '<section><h2>How to use ' + escapeHtml(info.name) + '</h2><ol>' + stepsHtml + '</ol></section>' +
           '<section><h2>Frequently asked questions</h2><div class="seoFaqs">' + faqHtml + '</div></section>' +
+          (relatedGuideLinks ? '<section><h2>Helpful guides</h2><nav class="pdfIndexLinks" aria-label="Helpful guides">' + relatedGuideLinks + '</nav></section>' : '') +
           '<section><h2>More free image tools</h2><nav class="pdfIndexLinks" aria-label="More image tools">' + toolLinks + '</nav></section>' +
           '<p class="seoPrivacy">Your selected images are processed locally in your browser. FilePilot does not upload or store your source files.</p>' +
           '<div id="app" class="seoAppAnchor"></div>' + legalNav + '</main>';
@@ -208,6 +224,49 @@ function pdfSeoStaticPages(): Plugin {
           JSON.stringify(structuredData).replace(/</g, '\\u003c') +
           '</script>\n</head>');
         const destination = resolve(outputDirectory, 'image', slug);
+        await mkdir(destination, { recursive: true });
+        await writeFile(resolve(destination, 'index.html'), page, 'utf8');
+      }
+
+      for (const guide of seoGuides) {
+        const canonical = siteUrl + '/guides/' + guide.slug + '/';
+        const title = guide.title + ' | FilePilot';
+        const sectionsHtml = guide.sections.map((section) =>
+          '<section><h2>' + escapeHtml(section.heading) + '</h2>' +
+          section.paragraphs.map((paragraph) => '<p>' + escapeHtml(paragraph) + '</p>').join('') +
+          (section.bullets ? '<ul>' + section.bullets.map((item) => '<li>' + escapeHtml(item) + '</li>').join('') + '</ul>' : '') +
+          '</section>'
+        ).join('');
+        const stepsHtml = guide.steps.map((step) => '<li>' + escapeHtml(step) + '</li>').join('');
+        const faqHtml = guide.faqs.map((faq) =>
+          '<details><summary>' + escapeHtml(faq.question) + '</summary><p>' + escapeHtml(faq.answer) + '</p></details>'
+        ).join('');
+        const otherGuides = seoGuides.filter((item) => item.slug !== guide.slug).map((item) =>
+          '<a href="/guides/' + item.slug + '/">' + escapeHtml(item.title) + '</a>'
+        ).join('');
+        const body = '<main class="seoLanding"><nav aria-label="Breadcrumb"><a href="/">FilePilot home</a> / <a href="/">Guides</a> / ' + escapeHtml(guide.title) + '</nav>' +
+          '<header><p class="seoEyebrow">FILEPILOT HOW-TO GUIDE</p><h1>' + escapeHtml(guide.title) + '</h1><p class="seoLead">' + escapeHtml(guide.intro) + '</p><a class="seoLaunch" href="' + guide.toolHref + '">' + escapeHtml(guide.toolLabel) + '</a></header>' +
+          sectionsHtml +
+          '<section><h2>Steps: ' + escapeHtml(guide.toolLabel) + '</h2><ol>' + stepsHtml + '</ol></section>' +
+          '<section><h2>Frequently asked questions</h2><div class="seoFaqs">' + faqHtml + '</div></section>' +
+          '<section><h2>Related FilePilot guides</h2><nav class="pdfIndexLinks" aria-label="Related guides">' + otherGuides + '</nav></section>' +
+          '<p class="seoPrivacy">Check every output before replacing an original file. FilePilot processes supported files locally in your browser; available formats and results depend on your browser and the source file.</p>' +
+          legalNav + '</main>';
+        let page = template.replace('<div id="root"></div>', '<div id="root">' + body + '</div>');
+        page = page.replace(/<title>[^]*?<\/title>/i, '<title>' + escapeHtml(title) + '</title>');
+        page = replaceMeta(page, 'name="description"', guide.description);
+        page = replaceMeta(page, 'property="og:title"', title);
+        page = replaceMeta(page, 'property="og:description"', guide.description);
+        page = page.replace(/<link\s+rel="canonical"[^>]*>/i, '<link rel="canonical" href="' + canonical + '"/>');
+        page = page.replace(/<script type="module"[^>]*><\/script>/i, '');
+        page = page.replace(/<link rel="modulepreload"[^>]*>/gi, '');
+        const structuredData = [
+          { '@context': 'https://schema.org', '@type': 'Article', headline: guide.title, description: guide.description, mainEntityOfPage: canonical, author: { '@type': 'Organization', name: 'FilePilot' }, publisher: { '@type': 'Organization', name: 'FilePilot' } },
+          { '@context': 'https://schema.org', '@type': 'HowTo', name: guide.title, step: guide.steps.map((step, index) => ({ '@type': 'HowToStep', position: index + 1, text: step })) },
+          { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: guide.faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },
+        ];
+        page = page.replace('</head>', '<script type="application/ld+json">' + JSON.stringify(structuredData).replace(/</g, '\\u003c') + '</script>\n</head>');
+        const destination = resolve(outputDirectory, 'guides', guide.slug);
         await mkdir(destination, { recursive: true });
         await writeFile(resolve(destination, 'index.html'), page, 'utf8');
       }
