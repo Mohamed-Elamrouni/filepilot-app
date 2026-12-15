@@ -38,6 +38,32 @@ function pdfSeoStaticPages(): Plugin {
     },
     async closeBundle() {
       const template = await readFile(resolve(outputDirectory, 'index.html'), 'utf8');
+      const pdfHomeLinks = pdfTools.map((tool) =>
+        '<a href="/pdf/' + tool.id + '">' + escapeHtml(tool.name) + '</a>'
+      ).join('');
+      const imageHomeLinks = Object.entries(imageSeoContent).map(([slug, info]) =>
+        '<a href="/image/' + slug + '">' + escapeHtml(info.name) + '</a>'
+      ).join('');
+      const homepageBody = '<main class="seoLanding"><header><p class="seoEyebrow">YOUR FILES, HANDLED.</p>' +
+        '<h1>Free online PDF and image tools</h1>' +
+        '<p class="seoLead">Merge, split, compress and convert PDF files. Compress, resize, crop, rotate and convert images with free browser-based tools. Your files stay on your device.</p></header>' +
+        '<section><h2>Free PDF tools</h2><p>Work with PDF documents without installing software. Combine files, organize pages, change page sizes and convert text.</p>' +
+        '<nav class="pdfIndexLinks" aria-label="All PDF tools">' + pdfHomeLinks + '</nav></section>' +
+        '<section><h2>Free image tools</h2><p>Prepare images for websites, documents and sharing. Convert formats, adjust dimensions and process multiple images.</p>' +
+        '<nav class="pdfIndexLinks" aria-label="All image tools">' + imageHomeLinks + '</nav></section>' +
+        '<p class="seoPrivacy">Free tools with local browser processing. FilePilot does not upload or store your source files.</p></main>';
+      let homepage = template.replace('<div id="root"></div>', '<div id="root">' + homepageBody + '</div>');
+      const homeSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'FilePilot',
+        url: siteUrl + '/',
+        description: 'Free online PDF and image tools with private browser-based processing.',
+      };
+      homepage = homepage.replace('</head>', '<script type="application/ld+json">' +
+        JSON.stringify(homeSchema).replace(/</g, '\\u003c') +
+        '</script>\\n</head>');
+      await writeFile(resolve(outputDirectory, 'index.html'), homepage, 'utf8');
       for (const tool of pdfTools) {
         const info = pdfSeoContent[tool.id];
         if (!info) continue;
