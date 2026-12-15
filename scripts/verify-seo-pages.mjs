@@ -8,6 +8,8 @@ const guideSlugs = ['png-to-jpg', 'jpg-to-png', 'avif-to-jpg', 'reduce-pdf-size'
 const sitemap = await readFile(join(output, 'sitemap.xml'), 'utf8');
 const robots = await readFile(join(output, 'robots.txt'), 'utf8');
 const homepage = await readFile(join(output, 'index.html'), 'utf8');
+const indexNowKey = await readFile(join(output, 'd5c47ee9e11c4634a7bdf039bd808352.txt'), 'utf8');
+if (indexNowKey.trim() !== 'd5c47ee9e11c4634a7bdf039bd808352') throw new Error('IndexNow verification key is missing or incorrect.');
 
 if (!homepage.includes('FilePilot — Free Online PDF')) throw new Error('Homepage SEO title is missing.');
 if (!homepage.includes('<h1>Free online PDF and image tools</h1>')) throw new Error('Pre-rendered homepage content is missing.');
