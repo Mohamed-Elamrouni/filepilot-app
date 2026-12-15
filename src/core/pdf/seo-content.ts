@@ -4,8 +4,8 @@ export type PdfSeoInfo = {
 };
 export const pdfSeoContent: Record<string, PdfSeoInfo> = {
   merge: {
-    title: 'Merge PDF files online for free',
-    description: 'Combine multiple PDF files into one document in the order you choose. Free, private PDF merger that processes files in your browser.',
+    title: 'Free PDF Merger: Merge PDF Files Online',
+    description: 'Merge multiple PDF files into one online for free. Combine documents in your chosen order with a private PDF merger that works in your browser. No signup required.',
     intro: 'Use FilePilot to merge PDF files online without installing software. Select multiple PDF documents, arrange them in the order you need, and download one combined PDF. Processing happens locally in your browser.',
     steps: ['Choose the PDF files you want to combine.', 'Arrange the files in the order they should appear.', 'Select the merge option and wait for processing to finish.', 'Download your combined PDF.'],
     faqs: [
@@ -15,8 +15,8 @@ export const pdfSeoContent: Record<string, PdfSeoInfo> = {
     ]
   },
   images: {
-    title: 'Convert images to PDF online',
-    description: 'Turn JPG, PNG and WEBP images into a PDF online. Arrange images, choose page fitting, and download a PDF privately in your browser.',
+    title: 'JPG to PDF Converter: Convert Images to PDF Online',
+    description: 'Convert JPG, PNG and WEBP images to PDF online for free. Combine multiple pictures, arrange page order and choose page fitting in your browser.',
     intro: 'Create a PDF from pictures with FilePilot. Add JPG, PNG, or WEBP images, arrange them in the order you want, and export them as a single PDF document without uploading your images.',
     steps: ['Select JPG, PNG, or WEBP images from your device.', 'Arrange the images in the correct order.', 'Choose whether images fit an A4 page or keep their own proportions.', 'Create and download your PDF.'],
     faqs: [
@@ -37,8 +37,8 @@ export const pdfSeoContent: Record<string, PdfSeoInfo> = {
     ]
   },
   split: {
-    title: 'Split PDF pages online for free',
-    description: 'Split a PDF into separate files using page numbers and ranges. Free online PDF splitter with local browser processing.',
+    title: 'Free PDF Splitter: Split PDF Pages Online',
+    description: 'Split PDF files online by page numbers or ranges. Extract page groups into separate documents with this free browser-based PDF splitter.',
     intro: 'Extract page groups from a PDF by entering page numbers or ranges. FilePilot creates separate PDF files for the groups you specify, making it easier to organize long documents.',
     steps: ['Choose the PDF you want to split.', 'Enter page numbers or ranges, such as 1, 3-5.', 'Review the page groups and start processing.', 'Download the resulting PDF files.'],
     faqs: [
@@ -59,8 +59,8 @@ export const pdfSeoContent: Record<string, PdfSeoInfo> = {
     ]
   },
   extract: {
-    title: 'Extract pages from a PDF online',
-    description: 'Select specific PDF pages or page ranges and save them as a new PDF. Free PDF page extractor with private browser processing.',
+    title: 'Extract PDF Pages Online | PDF Page Extractor',
+    description: 'Extract selected pages from a PDF online by entering page numbers or ranges. Save the pages you need as a new PDF with private browser processing.',
     intro: 'Save only the pages you need from a larger PDF. Enter the page numbers or ranges to extract, and FilePilot creates a new PDF containing those selected pages.',
     steps: ['Choose the source PDF.', 'Enter the page numbers or ranges you want to keep.', 'Start extraction and wait for the result.', 'Download the new PDF containing your selected pages.'],
     faqs: [
@@ -70,8 +70,8 @@ export const pdfSeoContent: Record<string, PdfSeoInfo> = {
     ]
   },
   compress: {
-    title: 'Compress PDF online and reduce file size',
-    description: 'Try to reduce PDF file size online and compare the original and output sizes. Free browser-based PDF compression with private processing.',
+    title: 'Compress PDF Online | Reduce PDF File Size',
+    description: 'Try free online PDF compression to reduce a PDF file size. Compare the original and optimized output; results depend on the document and are not guaranteed.',
     intro: 'Make a PDF easier to share or store by trying FilePilot PDF compression. Choose a compression level, process the document, and compare the actual output size with the original. Compression results depend on the contents of each PDF, so a smaller file is not guaranteed.',
     steps: ['Choose a PDF file up to the supported size limit.', 'Select a compression level.', 'Start compression and wait for the result.', 'Compare the original and output sizes, then download the result if it meets your needs.'],
     faqs: [
@@ -92,8 +92,8 @@ export const pdfSeoContent: Record<string, PdfSeoInfo> = {
     ]
   },
   'to-text': {
-    title: 'Convert PDF to text online',
-    description: 'Extract selectable text from a PDF and copy or download it as a text file. Browser-based PDF to text converter.',
+    title: 'PDF to Text Converter: Extract Text Online',
+    description: 'Convert PDF to text online by extracting selectable text from document pages. Copy or download the result as a TXT file with this free browser-based converter.',
     intro: 'Turn text-based PDF documents into reusable text. FilePilot reads selectable text from PDF pages and lets you copy or download the extracted result. Scanned image-only pages require OCR, which this tool does not currently provide.',
     steps: ['Select a text-based PDF document.', 'Start text extraction.', 'Review the extracted text page by page.', 'Copy the text or download it as a TXT file.'],
     faqs: [
@@ -103,8 +103,8 @@ export const pdfSeoContent: Record<string, PdfSeoInfo> = {
     ]
   },
   'to-pdf': {
-    title: 'Convert text to PDF online',
-    description: 'Create a PDF from typed or pasted text. Choose A4 or Letter page size and font size, then download your document.',
+    title: 'Text to PDF Converter Online',
+    description: 'Convert typed or pasted text to PDF online for free. Choose A4 or Letter page size, set the font size and download your document in your browser.'
     intro: 'Create a simple PDF document from text you type or paste. FilePilot automatically flows longer text across pages and supports English and Arabic text with its bundled font.',
     steps: ['Type or paste your text into the editor.', 'Choose A4 or Letter page size.', 'Set the font size for your document.', 'Create and download your PDF.'],
     faqs: [
