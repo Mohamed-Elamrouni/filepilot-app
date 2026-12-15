@@ -39,10 +39,10 @@ function pdfSeoStaticPages(): Plugin {
     async closeBundle() {
       const template = await readFile(resolve(outputDirectory, 'index.html'), 'utf8');
       const pdfHomeLinks = pdfTools.map((tool) =>
-        '<a href="/pdf/' + tool.id + '">' + escapeHtml(tool.name) + '</a>'
+        '<a href="/pdf/' + tool.id + '/">' + escapeHtml(tool.name) + '</a>'
       ).join('');
       const imageHomeLinks = Object.entries(imageSeoContent).map(([slug, info]) =>
-        '<a href="/image/' + slug + '">' + escapeHtml(info.name) + '</a>'
+        '<a href="/image/' + slug + '/">' + escapeHtml(info.name) + '</a>'
       ).join('');
       const homepageBody = '<main class="seoLanding"><header><p class="seoEyebrow">YOUR FILES, HANDLED.</p>' +
         '<h1>Free online PDF and image tools</h1>' +
@@ -67,14 +67,14 @@ function pdfSeoStaticPages(): Plugin {
       for (const tool of pdfTools) {
         const info = pdfSeoContent[tool.id];
         if (!info) continue;
-        const canonical = siteUrl + '/pdf/' + tool.id;
+        const canonical = siteUrl + '/pdf/' + tool.id + '/';
         const title = info.title + ' | FilePilot';
         const faqHtml = info.faqs.map((faq) =>
           '<details><summary>' + escapeHtml(faq.question) + '</summary><p>' + escapeHtml(faq.answer) + '</p></details>'
         ).join('');
         const stepsHtml = info.steps.map((step) => '<li>' + escapeHtml(step) + '</li>').join('');
         const toolLinks = pdfTools.map((item) =>
-          '<a href="/pdf/' + item.id + '">' + escapeHtml(item.name) + '</a>'
+          '<a href="/pdf/' + item.id + '/">' + escapeHtml(item.name) + '</a>'
         ).join('');
         const body = '<main class="seoLanding"><nav aria-label="Breadcrumb"><a href="/">FilePilot home</a> / ' + escapeHtml(tool.name) + '</nav>' +
           '<header><p class="seoEyebrow">FREE ONLINE PDF TOOL</p><h1>' + escapeHtml(info.title) + '</h1><p class="seoLead">' + escapeHtml(info.intro) + '</p>' +
@@ -108,14 +108,14 @@ function pdfSeoStaticPages(): Plugin {
         await writeFile(resolve(destination, 'index.html'), page, 'utf8');
       }
       for (const [slug, info] of Object.entries(imageSeoContent)) {
-        const canonical = siteUrl + '/image/' + slug;
+        const canonical = siteUrl + '/image/' + slug + '/';
         const title = info.title + ' | FilePilot';
         const faqHtml = info.faqs.map((faq) =>
           '<details><summary>' + escapeHtml(faq.question) + '</summary><p>' + escapeHtml(faq.answer) + '</p></details>'
         ).join('');
         const stepsHtml = info.steps.map((step) => '<li>' + escapeHtml(step) + '</li>').join('');
         const toolLinks = Object.entries(imageSeoContent).map(([itemSlug, item]) =>
-          '<a href="/image/' + itemSlug + '">' + escapeHtml(item.name) + '</a>'
+          '<a href="/image/' + itemSlug + '/">' + escapeHtml(item.name) + '</a>'
         ).join('');
         const body = '<main class="seoLanding"><nav aria-label="Breadcrumb"><a href="/">FilePilot home</a> / ' + escapeHtml(info.name) + '</nav>' +
           '<header><p class="seoEyebrow">FREE ONLINE IMAGE TOOL</p><h1>' + escapeHtml(info.title) + '</h1><p class="seoLead">' + escapeHtml(info.intro) + '</p>' +
