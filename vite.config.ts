@@ -4,6 +4,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pdfTools } from './src/core/pdf/types';
 import { pdfSeoContent } from './src/core/pdf/seo-content';
+import { imageSeoContent } from './src/core/image/seo-content';
 
 const siteUrl = 'https://filepilot-app.filepilot.workers.dev';
 
@@ -77,6 +78,47 @@ function pdfSeoStaticPages(): Plugin {
           JSON.stringify(structuredData).replace(/</g, '\\u003c') +
           '</script>\n</head>');
         const destination = resolve(outputDirectory, 'pdf', tool.id);
+        await mkdir(destination, { recursive: true });
+        await writeFile(resolve(destination, 'index.html'), page, 'utf8');
+      }
+      for (const [slug, info] of Object.entries(imageSeoContent)) {
+        const canonical = siteUrl + '/image/' + slug;
+        const title = info.title + ' | FilePilot';
+        const faqHtml = info.faqs.map((faq) =>
+          '<details><summary>' + escapeHtml(faq.question) + '</summary><p>' + escapeHtml(faq.answer) + '</p></details>'
+        ).join('');
+        const stepsHtml = info.steps.map((step) => '<li>' + escapeHtml(step) + '</li>').join('');
+        const toolLinks = Object.entries(imageSeoContent).map(([itemSlug, item]) =>
+          '<a href="/image/' + itemSlug + '">' + escapeHtml(item.name) + '</a>'
+        ).join('');
+        const body = '<main class="seoLanding"><nav aria-label="Breadcrumb"><a href="/">FilePilot home</a> / ' + escapeHtml(info.name) + '</nav>' +
+          '<header><p class="seoEyebrow">FREE ONLINE IMAGE TOOL</p><h1>' + escapeHtml(info.title) + '</h1><p class="seoLead">' + escapeHtml(info.intro) + '</p>' +
+          '<a class="seoLaunch" href="#app">Open ' + escapeHtml(info.name) + ' tool</a></header>' +
+          '<section><h2>How to use ' + escapeHtml(info.name) + '</h2><ol>' + stepsHtml + '</ol></section>' +
+          '<section><h2>Frequently asked questions</h2><div class="seoFaqs">' + faqHtml + '</div></section>' +
+          '<section><h2>More free image tools</h2><nav class="pdfIndexLinks" aria-label="More image tools">' + toolLinks + '</nav></section>' +
+          '<p class="seoPrivacy">Your selected images are processed locally in your browser. FilePilot does not upload or store your source files.</p>' +
+          '<div id="app" class="seoAppAnchor"></div></main>';
+        let page = template.replace('<div id="root"></div>', '<div id="root">' + body + '</div>');
+        page = page.replace(/<title>[\s\S]*?<\/title>/i, '<title>' + escapeHtml(title) + '</title>');
+        page = replaceMeta(page, 'name="description"', info.description);
+        page = replaceMeta(page, 'property="og:title"', title);
+        page = replaceMeta(page, 'property="og:description"', info.description);
+        page = page.replace(/<link\s+rel="canonical"[^>]*>/i, '<link rel="canonical" href="' + canonical + '"/>');
+        const structuredData = {
+          '@context': 'https://schema.org',
+          '@type': 'SoftwareApplication',
+          name: 'FilePilot ' + info.name,
+          applicationCategory: 'UtilitiesApplication',
+          operatingSystem: 'Any',
+          description: info.description,
+          url: canonical,
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        };
+        page = page.replace('</head>', '<script type="application/ld+json">' +
+          JSON.stringify(structuredData).replace(/</g, '\\u003c') +
+          '</script>\n</head>');
+        const destination = resolve(outputDirectory, 'image', slug);
         await mkdir(destination, { recursive: true });
         await writeFile(resolve(destination, 'index.html'), page, 'utf8');
       }
