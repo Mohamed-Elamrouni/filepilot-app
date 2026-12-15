@@ -3,3 +3,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://filepilot-app.filepilot.workers.dev/sitemap.xml
+Sitemap: https://filepilot-app.filepilot.workers.dev/sitemap-v2.xml
