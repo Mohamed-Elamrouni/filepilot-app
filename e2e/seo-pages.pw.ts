@@ -32,3 +32,10 @@ test('homepage links to the practical FilePilot guides', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('navigation', { name: 'File help guides' }).getByRole('link', { name: 'How to Convert PNG to JPG Online' })).toHaveAttribute('href', '/guides/png-to-jpg/');
 });
+
+test('dedicated AVIF to JPG page opens the existing converter with the right format', async ({ page }) => {
+  await page.goto('/image/avif-to-jpg/');
+  await expect(page.getByRole('heading', { name: 'AVIF to JPG', level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Convert AVIF to JPG online' })).toBeVisible();
+  await expect(page).toHaveTitle('Convert AVIF to JPG online | FilePilot');
+});
