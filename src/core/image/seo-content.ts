@@ -10,8 +10,8 @@ export type ImageSeoInfo = {
 export const imageSeoContent: Record<string, ImageSeoInfo> = {
   compress: {
     name: 'Compress Image',
-    title: 'Compress images online for free',
-    description: 'Compress JPG, PNG, WEBP, GIF and AVIF images to WEBP online. Adjust quality, compare file sizes and download smaller images privately in your browser.',
+    title: 'Compress Images Online for Free',
+    description: 'Free online image compressor for JPG, PNG, WEBP, GIF and AVIF. Convert images to WEBP, adjust quality, compare file sizes and download privately in your browser.',
     intro: 'Reduce image file sizes for websites, email and sharing. FilePilot converts supported JPG, PNG, WEBP, GIF and AVIF images to WEBP, lets you adjust output quality, and reports the actual result for each file. Compression results depend on image content and settings.',
     steps: ['Choose one or more JPG, PNG, WEBP, GIF or AVIF images.', 'Adjust the output quality to balance file size and image appearance.', 'Process the images in your browser.', 'Compare the original and output sizes, then download the WEBP files.'],
     faqs: [
@@ -22,8 +22,8 @@ export const imageSeoContent: Record<string, ImageSeoInfo> = {
   },
   resize: {
     name: 'Resize Image',
-    title: 'Resize images online',
-    description: 'Resize an image to custom pixel dimensions online and save it as PNG. Free browser-based image resizer with private local processing.',
+    title: 'Resize Images Online | Free Image Resizer',
+    description: 'Resize images online to custom width and height in pixels. Free image resizer that creates PNG files locally in your browser, with no upload required.',
     intro: 'Change an image’s width and height to fit a website, document or project. Enter the dimensions in pixels and FilePilot creates a PNG output directly in your browser.',
     steps: ['Choose an image from your device.', 'Enter the output width and/or height in pixels.', 'Review the dimensions and process the image.', 'Download the resized PNG.'],
     faqs: [
@@ -143,8 +143,8 @@ export const imageSeoContent: Record<string, ImageSeoInfo> = {
   },
   'image-converter': {
     name: 'Image Format Converter',
-    title: 'Convert image formats online',
-    description: 'Convert JPG, PNG, WEBP, GIF and AVIF images to JPG, PNG or WEBP online. Choose the output format and process images privately in your browser.',
+    title: 'Free Online Image Converter | JPG, PNG, WEBP & AVIF',
+    description: 'Convert images online between JPG, PNG and WEBP, with JPG, PNG, WEBP, GIF and AVIF input. Choose an output format and process files privately in your browser.',
     intro: 'Convert common image formats for websites, documents and apps. FilePilot accepts JPG, PNG, WEBP, GIF and AVIF images and lets you choose JPG, PNG or WEBP as the output format.',
     steps: ['Select JPG, PNG, WEBP, GIF or AVIF images.', 'Choose JPG, PNG or WEBP as the output format.', 'Adjust quality when the selected format supports it.', 'Convert and download your images.'],
     faqs: [
@@ -155,8 +155,8 @@ export const imageSeoContent: Record<string, ImageSeoInfo> = {
   },
   'batch-converter': {
     name: 'Batch Image Converter',
-    title: 'Convert multiple images in batch online',
-    description: 'Batch convert up to 30 JPG, PNG, WEBP, GIF and AVIF images to JPG, PNG or WEBP. Free browser-based bulk image converter.',
+    title: 'Batch Image Converter Online | Convert Multiple Images',
+    description: 'Convert multiple images at once with a free batch image converter. Process up to 30 JPG, PNG, WEBP, GIF or AVIF files into JPG, PNG or WEBP in your browser.',
     intro: 'Convert a group of images in one session instead of processing files one by one. FilePilot supports up to 30 JPG, PNG, WEBP, GIF or AVIF images per batch and lets you choose the output format.',
     steps: ['Select up to 30 supported image files.', 'Choose JPG, PNG or WEBP as the output format.', 'Set quality if available for the chosen format.', 'Convert the batch and download each output file.'],
     faqs: [
