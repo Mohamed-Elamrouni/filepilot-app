@@ -66,6 +66,9 @@
     <loc>https://filepilot-app.filepilot.workers.dev/image/image-converter/</loc>
   </url>
   <url>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/avif-to-jpg/</loc>
+  </url>
+  <url>
     <loc>https://filepilot-app.filepilot.workers.dev/image/batch-converter/</loc>
   </url>
   <url>
