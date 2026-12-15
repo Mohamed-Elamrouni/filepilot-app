@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://filepilot.app/sitemap.xml

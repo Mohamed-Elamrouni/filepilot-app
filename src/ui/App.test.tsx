@@ -1,0 +1,85 @@
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import '@testing-library/jest-dom/vitest';
+import App from './App';
+
+let scrollIntoViewDescriptor: PropertyDescriptor | undefined;
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+  if (scrollIntoViewDescriptor) Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', scrollIntoViewDescriptor);
+  else Reflect.deleteProperty(HTMLElement.prototype, 'scrollIntoView');
+  scrollIntoViewDescriptor = undefined;
+});
+
+function openTool(name: string) {
+  vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+  const heading = screen.getByRole('heading', { name });
+  fireEvent.click(heading.closest('button')!);
+}
+
+describe('image tool behavior and accessibility', () => {
+  it('restricts a dedicated converter to its advertised input format', () => {
+    render(<App />);
+    openTool('JPG to PNG');
+
+    const chooser = screen.getByRole('button', { name: 'Choose JPEG images' });
+    expect(chooser).toBeInTheDocument();
+    expect(screen.getByLabelText('Output format PNG')).toBeInTheDocument();
+    expect(screen.queryByLabelText(/Quality/)).not.toBeInTheDocument();
+
+    const input = document.querySelector('input[type="file"]')!;
+    fireEvent.change(input, { target: { files: [new File(['png'], 'picture.png', { type: 'image/png' })] } });
+    expect(screen.getByRole('alert')).toHaveTextContent('picture.png: Choose a JPEG image for this tool.');
+  });
+
+  it('provides an output selector for general conversion and hides quality for PNG', () => {
+    render(<App />);
+    openTool('Image format converter');
+
+    const output = screen.getByRole('combobox', { name: 'Output format' });
+    expect(output).toHaveValue('image/webp');
+    expect(screen.getByLabelText(/Quality/)).toBeInTheDocument();
+
+    fireEvent.change(output, { target: { value: 'image/png' } });
+    expect(screen.queryByLabelText(/Quality/)).not.toBeInTheDocument();
+    fireEvent.change(output, { target: { value: 'image/jpeg' } });
+    expect(screen.getByLabelText(/Quality/)).toBeInTheDocument();
+  });
+
+  it('exposes the file chooser as a keyboard-operable button', () => {
+    render(<App />);
+    openTool('Compress image');
+
+    const chooser = screen.getByRole('button', { name: 'Choose JPG, PNG, WEBP, GIF, or AVIF images' });
+    expect(chooser.tagName).toBe('BUTTON');
+    expect(chooser).toHaveAccessibleName();
+  });
+
+  it('returns every image tool to the Image Tools section', () => {
+    const scrollIntoView = vi.fn(function (this: HTMLElement, options?: ScrollIntoViewOptions) {
+      expect(this.id).toBe('tools');
+      expect(options).toEqual({ behavior: 'instant', block: 'start' });
+    });
+    scrollIntoViewDescriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView');
+    Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, value: scrollIntoView });
+    vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    render(<App />);
+
+    const toolNames = [
+      'Compress image', 'Resize image', 'JPG to PNG', 'PNG to JPG', 'WEBP to JPG', 'JPG to WEBP',
+      'PNG to WEBP', 'WEBP to PNG', 'Rotate image', 'Crop image', 'Image format converter', 'Batch image converter',
+    ];
+    for (const name of toolNames) {
+      const toolCard = screen.getByRole('heading', { name }).closest('button');
+      expect(toolCard).not.toBeNull();
+      fireEvent.click(toolCard!);
+      fireEvent.click(screen.getByRole('button', { name: '← Go back to tools' }));
+      expect(screen.getByRole('heading', { name: 'Image tools' })).toBeInTheDocument();
+    }
+
+    expect(scrollIntoView).toHaveBeenCalledTimes(toolNames.length);
+  });
+});
