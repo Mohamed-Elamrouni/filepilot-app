@@ -31,6 +31,7 @@ test('homepage exposes crawlable links to the PDF and image tool pages', async (
 test('homepage links to the practical FilePilot guides', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('navigation', { name: 'File help guides' }).getByRole('link', { name: 'How to Convert PNG to JPG Online' })).toHaveAttribute('href', '/guides/png-to-jpg/');
+  await expect(page.getByRole('navigation', { name: 'File help guides' }).getByRole('link', { name: 'How to Convert PNG to PDF Online' })).toHaveAttribute('href', '/guides/png-to-pdf/');
 });
 
 test('dedicated AVIF to JPG page opens the existing converter with the right format', async ({ page }) => {
