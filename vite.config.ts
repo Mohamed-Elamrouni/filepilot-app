@@ -186,7 +186,7 @@ function pdfSeoStaticPages(): Plugin {
           '<section><h2>Frequently asked questions</h2><div class="seoFaqs">' + faqHtml + '</div></section>' +
           '<section><h2>More free image tools</h2><nav class="pdfIndexLinks" aria-label="More image tools">' + toolLinks + '</nav></section>' +
           '<p class="seoPrivacy">Your selected images are processed locally in your browser. FilePilot does not upload or store your source files.</p>' +
-          '<div id="app" class="seoAppAnchor"></div></main>';
+          '<div id="app" class="seoAppAnchor"></div>' + legalNav + '</main>';
         let page = template.replace('<div id="root"></div>', '<div id="root">' + body + '</div>');
         page = page.replace(/<title>[\s\S]*?<\/title>/i, '<title>' + escapeHtml(title) + '</title>');
         page = replaceMeta(page, 'name="description"', info.description);
