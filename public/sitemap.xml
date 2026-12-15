@@ -68,4 +68,13 @@
   <url>
     <loc>https://filepilot-app.filepilot.workers.dev/image/batch-converter/</loc>
   </url>
+  <url>
+    <loc>https://filepilot-app.filepilot.workers.dev/about/</loc>
+  </url>
+  <url>
+    <loc>https://filepilot-app.filepilot.workers.dev/privacy/</loc>
+  </url>
+  <url>
+    <loc>https://filepilot-app.filepilot.workers.dev/terms/</loc>
+  </url>
 </urlset>
