@@ -104,6 +104,19 @@ export const imageSeoContent: Record<string, ImageSeoInfo> = {
       { question: 'Do I need to install software?', answer: 'No. Use the converter directly in your browser.' }
     ]
   },
+  'avif-to-jpg': {
+    name: 'AVIF to JPG',
+    title: 'Convert AVIF to JPG online',
+    description: 'Convert AVIF images to JPG online for free. Create widely compatible JPEG files in your browser without uploading your images to FilePilot.',
+    intro: 'Convert AVIF images to JPG when a website, app or upload form does not accept the AVIF format. FilePilot processes the images locally in your browser and lets you adjust JPEG quality before downloading the results.',
+    steps: ['Choose one or more AVIF images from your device.', 'Adjust the JPG quality to balance file size and appearance.', 'Convert the images in your browser.', 'Review and download the JPG files.'],
+    faqs: [
+      { question: 'Why convert AVIF to JPG?', answer: 'JPG is widely supported by older apps, websites and upload forms that may not accept AVIF.' },
+      { question: 'Can I convert multiple AVIF images at once?', answer: 'Yes. Select multiple AVIF files and process them together, subject to the browser and current image limits.' },
+      { question: 'Does JPG preserve AVIF transparency?', answer: 'No. JPG does not support transparency, so transparent areas are filled with a solid background.' },
+      { question: 'Will the JPG file be smaller than AVIF?', answer: 'Not necessarily. AVIF is often efficient, and JPG output size depends on the image and quality setting. Compare the actual result.' }
+    ]
+  },
   rotate: {
     name: 'Rotate Image',
     title: 'Rotate images online',
