@@ -333,14 +333,14 @@ export default function App() {
       </header>
       <main>
         {selectedPdf ? (
-          <>
+          <div id="app">
             <Suspense fallback={<section className="workspace"><p role="status">Loading PDF tools…</p></section>}>
               {['compress', 'resize', 'to-text', 'to-pdf'].includes(selectedPdf.id)
                 ? <PdfAdvancedWorkspace key={selectedPdf.id} tool={selectedPdf} onBack={backToPdfTools} />
                 : <PdfWorkspace key={selectedPdf.id} tool={selectedPdf} onBack={backToPdfTools} />}
             </Suspense>
             <PdfSeoContent tool={selectedPdf} />
-          </>
+          </div>
         ) : active ? (
           <section className="workspace">
             <button className="back" onClick={goBackToTools}>← Go back to tools</button>
