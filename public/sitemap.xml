@@ -77,4 +77,19 @@
   <url>
     <loc>https://filepilot-app.filepilot.workers.dev/terms/</loc>
   </url>
+  <url>
+    <loc>https://filepilot-app.filepilot.workers.dev/guides/png-to-jpg/</loc>
+  </url>
+  <url>
+    <loc>https://filepilot-app.filepilot.workers.dev/guides/jpg-to-png/</loc>
+  </url>
+  <url>
+    <loc>https://filepilot-app.filepilot.workers.dev/guides/avif-to-jpg/</loc>
+  </url>
+  <url>
+    <loc>https://filepilot-app.filepilot.workers.dev/guides/reduce-pdf-size/</loc>
+  </url>
+  <url>
+    <loc>https://filepilot-app.filepilot.workers.dev/guides/pdf-to-text/</loc>
+  </url>
 </urlset>
