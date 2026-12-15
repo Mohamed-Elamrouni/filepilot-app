@@ -130,6 +130,7 @@ function ImageSeoContent({ tool }: { tool: Tool }) {
 const guideLinksByTool: Record<string, string[]> = {
   'pdf:compress': ['reduce-pdf-size'],
   'pdf:to-text': ['pdf-to-text'],
+  'pdf:images': ['png-to-pdf'],
   'image:png-to-jpg': ['png-to-jpg'],
   'image:jpg-to-png': ['jpg-to-png'],
   'image:image-converter': ['avif-to-jpg'],
