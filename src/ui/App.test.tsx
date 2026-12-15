@@ -8,6 +8,7 @@ let scrollIntoViewDescriptor: PropertyDescriptor | undefined;
 
 afterEach(() => {
   cleanup();
+  window.history.replaceState({}, '', '/');
   vi.restoreAllMocks();
   if (scrollIntoViewDescriptor) Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', scrollIntoViewDescriptor);
   else Reflect.deleteProperty(HTMLElement.prototype, 'scrollIntoView');
@@ -81,5 +82,21 @@ describe('image tool behavior and accessibility', () => {
     }
 
     expect(scrollIntoView).toHaveBeenCalledTimes(toolNames.length);
+  });
+});
+
+
+describe('direct image tool routes and SEO', () => {
+  it('opens an image tool from its dedicated URL and exposes its search content', () => {
+    window.history.replaceState({}, '', '/image/compress');
+    render(<App />);
+
+    expect(screen.getByRole('heading', { name: 'Compress image' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Compress images online for free' })).toBeInTheDocument();
+    expect(document.title).toBe('Compress images online for free | FilePilot');
+    expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://filepilot-app.filepilot.workers.dev/image/compress',
+    );
   });
 });
