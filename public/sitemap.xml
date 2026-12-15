@@ -3,69 +3,69 @@
     <loc>https://filepilot-app.filepilot.workers.dev/</loc>
   </url>
   <url>
-    <loc>https://filepilot-app.filepilot.workers.dev/pdf/merge</loc>
+    <loc>https://filepilot-app.filepilot.workers.dev/pdf/merge/</loc>
   </url>
   <url>
-    <loc>https://filepilot-app.filepilot.workers.dev/pdf/images</loc>
+    <loc>https://filepilot-app.filepilot.workers.dev/pdf/images/</loc>
   </url>
   <url>
-    <loc>https://filepilot-app.filepilot.workers.dev/pdf/combine</loc>
+    <loc>https://filepilot-app.filepilot.workers.dev/pdf/combine/</loc>
   </url>
   <url>
-    <loc>https://filepilot-app.filepilot.workers.dev/pdf/split</loc>
+    <loc>https://filepilot-app.filepilot.workers.dev/pdf/split/</loc>
   </url>
   <url>
-    <loc>https://filepilot-app.filepilot.workers.dev/pdf/rotate</loc>
+    <loc>https://filepilot-app.filepilot.workers.dev/pdf/rotate/</loc>
   </url>
   <url>
-    <loc>https://filepilot-app.filepilot.workers.dev/pdf/extract</loc>
+    <loc>https://filepilot-app.filepilot.workers.dev/pdf/extract/</loc>
   </url>
   <url>
-    <loc>https://filepilot-app.filepilot.workers.dev/pdf/compress</loc>
+    <loc>https://filepilot-app.filepilot.workers.dev/pdf/compress/</loc>
   </url>
   <url>
-    <loc>https://filepilot-app.filepilot.workers.dev/pdf/resize</loc>
+    <loc>https://filepilot-app.filepilot.workers.dev/pdf/resize/</loc>
   </url>
   <url>
-    <loc>https://filepilot-app.filepilot.workers.dev/pdf/to-text</loc>
+    <loc>https://filepilot-app.filepilot.workers.dev/pdf/to-text/</loc>
   </url>
   <url>
-    <loc>https://filepilot-app.filepilot.workers.dev/pdf/to-pdf</loc>
+    <loc>https://filepilot-app.filepilot.workers.dev/pdf/to-pdf/</loc>
   </url>
   <url>
-    <loc>https://filepilot-app.filepilot.workers.dev/image/compress</loc>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/compress/</loc>
   </url>
   <url>
-    <loc>https://filepilot-app.filepilot.workers.dev/image/resize</loc>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/resize/</loc>
   </url>
   <url>
-    <loc>https://filepilot-app.filepilot.workers.dev/image/jpg-to-png</loc>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/jpg-to-png/</loc>
   </url>
   <url>
-    <loc>https://filepilot-app.filepilot.workers.dev/image/png-to-jpg</loc>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/png-to-jpg/</loc>
   </url>
   <url>
-    <loc>https://filepilot-app.filepilot.workers.dev/image/webp-to-jpg</loc>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/webp-to-jpg/</loc>
   </url>
   <url>
-    <loc>https://filepilot-app.filepilot.workers.dev/image/jpg-to-webp</loc>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/jpg-to-webp/</loc>
   </url>
   <url>
-    <loc>https://filepilot-app.filepilot.workers.dev/image/png-to-webp</loc>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/png-to-webp/</loc>
   </url>
   <url>
-    <loc>https://filepilot-app.filepilot.workers.dev/image/webp-to-png</loc>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/webp-to-png/</loc>
   </url>
   <url>
-    <loc>https://filepilot-app.filepilot.workers.dev/image/rotate</loc>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/rotate/</loc>
   </url>
   <url>
-    <loc>https://filepilot-app.filepilot.workers.dev/image/crop</loc>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/crop/</loc>
   </url>
   <url>
-    <loc>https://filepilot-app.filepilot.workers.dev/image/image-converter</loc>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/image-converter/</loc>
   </url>
   <url>
-    <loc>https://filepilot-app.filepilot.workers.dev/image/batch-converter</loc>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/batch-converter/</loc>
   </url>
 </urlset>
