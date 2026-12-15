@@ -92,8 +92,8 @@ describe('direct image tool routes and SEO', () => {
     render(<App />);
 
     expect(screen.getByRole('heading', { name: 'Compress image' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Compress Images Online for Free' })).toBeInTheDocument();
-    expect(document.title).toBe('Compress Images Online for Free | FilePilot');
+    expect(screen.getByRole('heading', { name: 'Image Compressor: Compress Images Online Free' })).toBeInTheDocument();
+    expect(document.title).toBe('Image Compressor: Compress Images Online Free | FilePilot');
     expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
       'href',
       'https://filepilot-app.filepilot.workers.dev/image/compress/',
