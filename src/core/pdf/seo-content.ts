@@ -4,8 +4,8 @@ export type PdfSeoInfo = {
 };
 export const pdfSeoContent: Record<string, PdfSeoInfo> = {
   merge: {
-    title: 'Free PDF Merger: Merge PDF Files Online',
-    description: 'Merge multiple PDF files into one online for free. Combine documents in your chosen order with a private PDF merger that works in your browser. No signup required.',
+    title: 'Merge PDF Files Online | Free PDF Merger',
+    description: 'Merge PDF files online for free with FilePilot. Combine multiple PDF documents into one, arrange their order and download your merged PDF. No signup required.',
     intro: 'Use FilePilot to merge PDF files online without installing software. Select multiple PDF documents, arrange them in the order you need, and download one combined PDF. Processing happens locally in your browser.',
     steps: ['Choose the PDF files you want to combine.', 'Arrange the files in the order they should appear.', 'Select the merge option and wait for processing to finish.', 'Download your combined PDF.'],
     faqs: [
@@ -15,8 +15,8 @@ export const pdfSeoContent: Record<string, PdfSeoInfo> = {
     ]
   },
   images: {
-    title: 'JPG to PDF Converter: Convert Images to PDF Online',
-    description: 'Convert JPG, PNG and WEBP images to PDF online for free. Combine multiple pictures, arrange page order and choose page fitting in your browser.',
+    title: 'JPG to PDF & PNG to PDF Converter Online',
+    description: 'Convert JPG to PDF or PNG to PDF online for free. Combine multiple JPG, PNG and WEBP images, arrange page order and create one PDF in your browser.',
     intro: 'Create a PDF from pictures with FilePilot. Add JPG, PNG, or WEBP images, arrange them in the order you want, and export them as a single PDF document without uploading your images.',
     steps: ['Select JPG, PNG, or WEBP images from your device.', 'Arrange the images in the correct order.', 'Choose whether images fit an A4 page or keep their own proportions.', 'Create and download your PDF.'],
     faqs: [
@@ -37,8 +37,8 @@ export const pdfSeoContent: Record<string, PdfSeoInfo> = {
     ]
   },
   split: {
-    title: 'Free PDF Splitter: Split PDF Pages Online',
-    description: 'Split PDF files online by page numbers or ranges. Extract page groups into separate documents with this free browser-based PDF splitter.',
+    title: 'Split PDF Online | Free PDF Splitter',
+    description: 'Split PDF files online for free by page numbers or ranges. Extract selected PDF pages into separate documents with this browser-based PDF splitter.',
     intro: 'Extract page groups from a PDF by entering page numbers or ranges. FilePilot creates separate PDF files for the groups you specify, making it easier to organize long documents.',
     steps: ['Choose the PDF you want to split.', 'Enter page numbers or ranges, such as 1, 3-5.', 'Review the page groups and start processing.', 'Download the resulting PDF files.'],
     faqs: [
@@ -70,8 +70,8 @@ export const pdfSeoContent: Record<string, PdfSeoInfo> = {
     ]
   },
   compress: {
-    title: 'Compress PDF Online | Reduce PDF File Size',
-    description: 'Try free online PDF compression to reduce a PDF file size. Compare the original and optimized output; results depend on the document and are not guaranteed.',
+    title: 'Compress PDF Online & Reduce PDF File Size',
+    description: 'Compress PDF files online and try to reduce PDF size with free browser-based optimization. Compare the original and output; file-size reductions depend on the PDF.',
     intro: 'Make a PDF easier to share or store by trying FilePilot PDF compression. Choose a compression level, process the document, and compare the actual output size with the original. Compression results depend on the contents of each PDF, so a smaller file is not guaranteed.',
     steps: ['Choose a PDF file up to the supported size limit.', 'Select a compression level.', 'Start compression and wait for the result.', 'Compare the original and output sizes, then download the result if it meets your needs.'],
     faqs: [
