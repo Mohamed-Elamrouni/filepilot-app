@@ -95,6 +95,8 @@ function PdfSeoContent({ tool }: { tool: PdfTool }) {
       <ol>{info.steps.map((step) => <li key={step}>{step}</li>)}</ol>
       <h3>Frequently asked questions</h3>
       <div className="seoFaqs">{info.faqs.map((faq) => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
+      <h3>More free PDF tools</h3>
+      <nav className="pdfIndexLinks" aria-label="More PDF tools">{pdfTools.map((item) => <a key={item.id} href={`/pdf/${item.id}/`}>{item.name}</a>)}</nav>
       <p className="seoPrivacy">Privacy: your selected files are processed in your browser. FilePilot does not upload or store your source documents.</p>
       <a href="/">Explore all free FilePilot tools</a>
     </section>
@@ -112,6 +114,8 @@ function ImageSeoContent({ tool }: { tool: Tool }) {
       <ol>{info.steps.map((step) => <li key={step}>{step}</li>)}</ol>
       <h3>Frequently asked questions</h3>
       <div className="seoFaqs">{info.faqs.map((faq) => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
+      <h3>More free image tools</h3>
+      <nav className="pdfIndexLinks" aria-label="More image tools">{tools.map((item) => <a key={item.id} href={`/image/${item.id}/`}>{item.name}</a>)}</nav>
       <p className="seoPrivacy">Privacy: your selected images are processed locally in your browser. FilePilot does not upload or store your source files.</p>
       <a href="/">Explore all free FilePilot tools</a>
     </section>
