@@ -189,3 +189,7 @@ footer{font-size:12px}
 .seoLanding .pdfIndexLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .seoLanding .pdfIndexLinks a{padding:7px 10px;border:1px solid #393644;border-radius:7px;color:#c9c1ef;font-size:12px}
 @media(max-width:600px){.seoLanding{width:calc(100% - 28px);margin:25px auto 45px}.seoLanding header{padding:24px 20px}.seoLanding>section{padding:20px 18px}.seoLanding h2{font-size:19px}}
+
+.seoLegalLinks{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin:28px auto 0;padding:18px 0;border-top:1px solid #302d3a;color:#aaa5b7;font-size:13px}
+.seoLegalLinks a{color:#bdb4e6}
+.seoLegalLinks a:hover{color:#eeeaff;text-decoration:underline}
