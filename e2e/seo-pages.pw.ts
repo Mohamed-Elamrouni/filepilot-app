@@ -1,0 +1,29 @@
+import { expect, test } from '@playwright/test';
+
+test('direct PDF tool URL opens the real tool and its SEO content', async ({ page }) => {
+  await page.goto('/pdf/compress/');
+  await expect(page.getByRole('heading', { name: 'Compress PDF', level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Compress PDF online and reduce file size' })).toBeVisible();
+  await expect(page).toHaveTitle('Compress PDF online and reduce file size | FilePilot');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://filepilot-app.filepilot.workers.dev/pdf/compress/',
+  );
+});
+
+test('direct image tool URL opens the real tool and its SEO content', async ({ page }) => {
+  await page.goto('/image/compress/');
+  await expect(page.getByRole('heading', { name: 'Compress image', level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Compress images online for free' })).toBeVisible();
+  await expect(page).toHaveTitle('Compress images online for free | FilePilot');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://filepilot-app.filepilot.workers.dev/image/compress/',
+  );
+});
+
+test('homepage exposes crawlable links to the PDF and image tool pages', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('navigation', { name: 'All image tools' }).getByRole('link', { name: 'Compress image' })).toHaveAttribute('href', '/image/compress/');
+  await expect(page.getByRole('navigation', { name: 'All PDF tools' }).getByRole('link', { name: 'Compress PDF' })).toHaveAttribute('href', '/pdf/compress/');
+});
