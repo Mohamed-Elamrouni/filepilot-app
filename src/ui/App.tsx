@@ -6,6 +6,7 @@ import type { ImageOptions } from '../core/image';
 import { pdfTools } from '../core/pdf/types';
 import type { PdfTool } from '../core/pdf/types';
 import { pdfSeoContent } from '../core/pdf/seo-content';
+import { imageSeoContent } from '../core/image/seo-content';
 
 const PdfWorkspace = lazy(() => import('./PdfWorkspace'));
 const PdfAdvancedWorkspace = lazy(() => import('./PdfAdvancedWorkspace'));
@@ -16,8 +17,15 @@ function pdfToolFromPath(pathname: string) {
   return pdfTools.find((tool) => tool.id === match[1]) ?? null;
 }
 
+function imageToolFromPath(pathname: string) {
+  const match = /^\/image\/([^/]+)\/?$/.exec(pathname);
+  if (!match) return null;
+  return tools.find((tool) => tool.id === match[1]) ?? null;
+}
+
 type ImageFormat = ImageOptions['format'];
 type Tool = {
+  id: string;
   name: string;
   desc: string;
   icon: string;
@@ -38,18 +46,18 @@ const outputFormats: { value: ImageFormat; label: string }[] = [
   { value: 'image/webp', label: 'WEBP' },
 ];
 const tools: Tool[] = [
-  { name: 'Compress image', desc: 'Compress JPG, PNG, WEBP, GIF, or AVIF images to WEBP.', icon: '◉', tag: 'Popular', format: 'image/webp', compress: true },
-  { name: 'Resize image', desc: 'Resize an image and save it as PNG.', icon: '↗', tag: 'Image', format: 'image/png', resize: true },
-  { name: 'JPG to PNG', desc: 'Convert JPG images to PNG.', icon: '▧', tag: 'Convert', format: 'image/png', acceptedTypes: ['image/jpeg'] },
-  { name: 'PNG to JPG', desc: 'Convert PNG images to JPG with a white background.', icon: '▣', tag: 'Convert', format: 'image/jpeg', acceptedTypes: ['image/png'] },
-  { name: 'WEBP to JPG', desc: 'Convert WEBP images to JPG.', icon: '◉', tag: 'Convert', format: 'image/jpeg', acceptedTypes: ['image/webp'] },
-  { name: 'JPG to WEBP', desc: 'Convert JPG images to WEBP.', icon: '◈', tag: 'Convert', format: 'image/webp', acceptedTypes: ['image/jpeg'] },
-  { name: 'PNG to WEBP', desc: 'Convert PNG images to WEBP.', icon: '◈', tag: 'Convert', format: 'image/webp', acceptedTypes: ['image/png'] },
-  { name: 'WEBP to PNG', desc: 'Convert WEBP images to PNG.', icon: '▧', tag: 'Convert', format: 'image/png', acceptedTypes: ['image/webp'] },
-  { name: 'Rotate image', desc: 'Rotate an image in 90° steps and save it as PNG.', icon: '⟳', tag: 'Image', format: 'image/png', rotate: true },
-  { name: 'Crop image', desc: 'Center-crop an image to the dimensions you set and save it as PNG.', icon: '⌗', tag: 'Image', format: 'image/png', crop: true, resize: true },
-  { name: 'Image format converter', desc: 'Convert JPG, PNG, WEBP, GIF, or AVIF to your chosen format.', icon: '⇄', tag: 'Convert', format: 'image/webp', chooseOutputFormat: true },
-  { name: 'Batch image converter', desc: 'Convert up to 30 JPG, PNG, WEBP, GIF, or AVIF images to your chosen format.', icon: '▦', tag: 'Batch', format: 'image/webp', chooseOutputFormat: true },
+  { id: 'compress', name: 'Compress image', desc: 'Compress JPG, PNG, WEBP, GIF, or AVIF images to WEBP.', icon: '◉', tag: 'Popular', format: 'image/webp', compress: true },
+  { id: 'resize', name: 'Resize image', desc: 'Resize an image and save it as PNG.', icon: '↗', tag: 'Image', format: 'image/png', resize: true },
+  { id: 'jpg-to-png', name: 'JPG to PNG', desc: 'Convert JPG images to PNG.', icon: '▧', tag: 'Convert', format: 'image/png', acceptedTypes: ['image/jpeg'] },
+  { id: 'png-to-jpg', name: 'PNG to JPG', desc: 'Convert PNG images to JPG with a white background.', icon: '▣', tag: 'Convert', format: 'image/jpeg', acceptedTypes: ['image/png'] },
+  { id: 'webp-to-jpg', name: 'WEBP to JPG', desc: 'Convert WEBP images to JPG.', icon: '◉', tag: 'Convert', format: 'image/jpeg', acceptedTypes: ['image/webp'] },
+  { id: 'jpg-to-webp', name: 'JPG to WEBP', desc: 'Convert JPG images to WEBP.', icon: '◈', tag: 'Convert', format: 'image/webp', acceptedTypes: ['image/jpeg'] },
+  { id: 'png-to-webp', name: 'PNG to WEBP', desc: 'Convert PNG images to WEBP.', icon: '◈', tag: 'Convert', format: 'image/webp', acceptedTypes: ['image/png'] },
+  { id: 'webp-to-png', name: 'WEBP to PNG', desc: 'Convert WEBP images to PNG.', icon: '▧', tag: 'Convert', format: 'image/png', acceptedTypes: ['image/webp'] },
+  { id: 'rotate', name: 'Rotate image', desc: 'Rotate an image in 90° steps and save it as PNG.', icon: '⟳', tag: 'Image', format: 'image/png', rotate: true },
+  { id: 'crop', name: 'Crop image', desc: 'Center-crop an image to the dimensions you set and save it as PNG.', icon: '⌗', tag: 'Image', format: 'image/png', crop: true, resize: true },
+  { id: 'image-converter', name: 'Image format converter', desc: 'Convert JPG, PNG, WEBP, GIF, or AVIF to your chosen format.', icon: '⇄', tag: 'Convert', format: 'image/webp', chooseOutputFormat: true },
+  { id: 'batch-converter', name: 'Batch image converter', desc: 'Convert up to 30 JPG, PNG, WEBP, GIF, or AVIF images to your chosen format.', icon: '▦', tag: 'Batch', format: 'image/webp', chooseOutputFormat: true },
 ];
 
 type Result = { name: string; blob: Blob; inputFile: File; url: string };
@@ -93,6 +101,23 @@ function PdfSeoContent({ tool }: { tool: PdfTool }) {
   );
 }
 
+function ImageSeoContent({ tool }: { tool: Tool }) {
+  const info = imageSeoContent[tool.id];
+  if (!info) return null;
+  return (
+    <section className="seoContent" aria-labelledby="seo-tool-heading">
+      <h2 id="seo-tool-heading">{info.title}</h2>
+      <p>{info.intro}</p>
+      <h3>How to use {tool.name}</h3>
+      <ol>{info.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+      <h3>Frequently asked questions</h3>
+      <div className="seoFaqs">{info.faqs.map((faq) => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
+      <p className="seoPrivacy">Privacy: your selected images are processed locally in your browser. FilePilot does not upload or store your source files.</p>
+      <a href="/">Explore all free FilePilot tools</a>
+    </section>
+  );
+}
+
 function updateMeta(selector: string, attribute: string, value: string) {
   let element = document.head.querySelector<HTMLMetaElement>(selector);
   if (!element) {
@@ -105,7 +130,7 @@ function updateMeta(selector: string, attribute: string, value: string) {
 }
 
 export default function App() {
-  const [selected, setSelected] = useState<Tool | null>(null);
+  const [selected, setSelected] = useState<Tool | null>(() => imageToolFromPath(window.location.pathname));
   const [selectedPdf, setSelectedPdf] = useState<PdfTool | null>(() => pdfToolFromPath(window.location.pathname));
   const [files, setFiles] = useState<File[]>([]);
   const [results, setResults] = useState<Result[]>([]);
@@ -124,7 +149,7 @@ export default function App() {
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const info = selectedPdf ? pdfSeoContent[selectedPdf.id] : null;
+    const info = selectedPdf ? pdfSeoContent[selectedPdf.id] : selected ? imageSeoContent[selected.id] : null;
     const pageTitle = info ? info.title + ' | FilePilot' : 'FilePilot — Free Online PDF & Image Tools';
     const pageDescription = info?.description ?? 'Free online PDF and image tools. Merge, split, compress and convert PDF files, or compress and resize images. Private processing in your browser.';
     document.title = pageTitle;
@@ -138,7 +163,7 @@ export default function App() {
       canonical.rel = 'canonical';
       document.head.appendChild(canonical);
     }
-    canonical.href = 'https://filepilot-app.filepilot.workers.dev' + (selectedPdf ? '/pdf/' + selectedPdf.id : '/');
+    canonical.href = 'https://filepilot-app.filepilot.workers.dev' + (selectedPdf ? '/pdf/' + selectedPdf.id : selected ? '/image/' + selected.id : '/');
     document.getElementById('filepilot-seo-schema')?.remove();
     const schema = document.createElement('script');
     schema.id = 'filepilot-seo-schema';
@@ -146,7 +171,7 @@ export default function App() {
     schema.textContent = JSON.stringify(info ? {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
-      name: 'FilePilot ' + selectedPdf!.name,
+      name: 'FilePilot ' + (selectedPdf?.name ?? selected?.name ?? 'File tools'),
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'Any',
       description: info.description,
@@ -161,12 +186,15 @@ export default function App() {
     });
     document.head.appendChild(schema);
     return () => { schema.remove(); };
-  }, [selectedPdf]);
+  }, [selectedPdf, selected]);
 
   useEffect(() => {
-    const syncPdfRoute = () => setSelectedPdf(pdfToolFromPath(window.location.pathname));
-    window.addEventListener('popstate', syncPdfRoute);
-    return () => window.removeEventListener('popstate', syncPdfRoute);
+    const syncRoutes = () => {
+      setSelectedPdf(pdfToolFromPath(window.location.pathname));
+      setSelected(imageToolFromPath(window.location.pathname));
+    };
+    window.addEventListener('popstate', syncRoutes);
+    return () => window.removeEventListener('popstate', syncRoutes);
   }, []);
 
   const filtered = useMemo(
@@ -182,6 +210,7 @@ export default function App() {
     results.forEach((result) => URL.revokeObjectURL(result.url));
     setSelected(tool);
     setSelectedPdf(null);
+    window.history.pushState({}, '', '/image/' + tool.id);
     setFiles([]);
     setResults([]);
     setProcessingFailures([]);
@@ -305,6 +334,7 @@ export default function App() {
   }
 
   function goBackToTools() {
+    window.history.pushState({}, '', '/');
     flushSync(() => {
       setSelected(null);
       remove();
@@ -342,6 +372,7 @@ export default function App() {
             <PdfSeoContent tool={selectedPdf} />
           </div>
         ) : active ? (
+          <div id="app">
           <section className="workspace">
             <button className="back" onClick={goBackToTools}>← Go back to tools</button>
             <div className="toolHead">
@@ -496,10 +527,12 @@ export default function App() {
             </div>
             <div className="how"><h2>How it works</h2><p>Choose images from your device, adjust settings, then process and download. Images are processed locally in your browser.</p></div>
           </section>
+          <ImageSeoContent tool={active} />
+          </div>
         ) : (
           <>
             <section className="hero"><div className="heroGlow" /><div className="heroBadge"><i aria-hidden="true" /> YOUR FILES, HANDLED.</div><h1>File tools that<br />just <span>work.</span></h1><p>Everything you need to work with files. Fast, free, and private by design.</p><div className="search"><span aria-hidden="true">⌕</span><input aria-label="Search tools" placeholder="What would you like to do?" value={query} onChange={(event) => setQuery(event.target.value)} /><kbd aria-hidden="true">⌘ K</kbd></div><div className="heroTrust"><span>✳ Files stay on your device</span><span>◷ No signup required</span><span>♧ Always free</span></div><div className="heroOrbit" aria-hidden="true"><div className="orbit o1" /><div className="orbit o2" /><div className="orbitCore">F</div><div className="floatIcon fi1">▧</div><div className="floatIcon fi2">⇄</div><div className="floatIcon fi3">◉</div><div className="floatIcon fi4">⌁</div></div></section>
-            <section className="toolsSection" id="tools"><div className="sectionIntro"><div><span className="eyebrow">THE TOOLKIT</span><h2>Everything in its<br /><span>right place.</span></h2></div><p>Simple, focused tools to take the busywork out of your day. More time for the work that matters.</p></div><div className="category"><div className="categoryTitle"><span className="categoryGlyph" aria-hidden="true">▧</span><div><h3>Image tools</h3><p>Make every pixel count.</p></div><span className="count">{filtered.length} TOOLS</span></div><div className="toolGrid">{filtered.map((tool, index) => <button className="toolCard" key={tool.name} onClick={() => choose(tool)} style={{ animationDelay: `${index * 35}ms` }}><div className="cardTop"><span className="cardIcon" aria-hidden="true">{tool.icon}</span><span className="arrow" aria-hidden="true">↗</span></div><h4>{tool.name}</h4><p>{tool.desc}</p><div className="cardBottom"><span>{tool.tag}</span><span aria-hidden="true">↗</span></div></button>)}</div></div><div className="category"><div className="categoryTitle"><span className="categoryGlyph pdf" aria-hidden="true">▤</span><div><h3>PDF tools</h3><p>Documents, in good order.</p></div><span className="count">{filteredPdf.length} TOOLS</span></div><div className="toolGrid">{filteredPdf.map((tool, index) => <button className="toolCard" key={tool.id} onClick={() => choosePdf(tool)} style={{ animationDelay: `${index * 35}ms` }}><div className="cardTop"><span className="cardIcon" aria-hidden="true">{tool.icon}</span><span className="arrow" aria-hidden="true">↗</span></div><h4>{tool.name}</h4><p>{tool.desc}</p><div className="cardBottom"><span>{tool.tag}</span><span aria-hidden="true">↗</span></div></button>)}<nav className="pdfIndexLinks" aria-label="All PDF tools">{pdfTools.map((tool) => <a key={tool.id} href={`/pdf/${tool.id}`} onClick={(event) => { event.preventDefault(); choosePdf(tool); }}>{tool.name}</a>)}</nav></div></div><div className="otherCategory"><div className="categoryTitle"><span className="categoryGlyph doc" aria-hidden="true">≡</span><div><h3>Document tools</h3><p>From one format to another.</p></div><span className="soon">IN DEVELOPMENT</span></div><p className="devNote">Document conversion is being built and verified before release. The current version does not claim to support document operations.</p></div></section>
+            <section className="toolsSection" id="tools"><div className="sectionIntro"><div><span className="eyebrow">THE TOOLKIT</span><h2>Everything in its<br /><span>right place.</span></h2></div><p>Simple, focused tools to take the busywork out of your day. More time for the work that matters.</p></div><div className="category"><div className="categoryTitle"><span className="categoryGlyph" aria-hidden="true">▧</span><div><h3>Image tools</h3><p>Make every pixel count.</p></div><span className="count">{filtered.length} TOOLS</span></div><div className="toolGrid">{filtered.map((tool, index) => <button className="toolCard" key={tool.name} onClick={() => choose(tool)} style={{ animationDelay: `${index * 35}ms` }}><div className="cardTop"><span className="cardIcon" aria-hidden="true">{tool.icon}</span><span className="arrow" aria-hidden="true">↗</span></div><h4>{tool.name}</h4><p>{tool.desc}</p><div className="cardBottom"><span>{tool.tag}</span><span aria-hidden="true">↗</span></div></button>)}</div><nav className="pdfIndexLinks" aria-label="All image tools">{tools.map((tool) => <a key={tool.id} href={`/image/${tool.id}`} onClick={(event) => { event.preventDefault(); choose(tool); }}>{tool.name}</a>)}</nav></div><div className="category"><div className="categoryTitle"><span className="categoryGlyph pdf" aria-hidden="true">▤</span><div><h3>PDF tools</h3><p>Documents, in good order.</p></div><span className="count">{filteredPdf.length} TOOLS</span></div><div className="toolGrid">{filteredPdf.map((tool, index) => <button className="toolCard" key={tool.id} onClick={() => choosePdf(tool)} style={{ animationDelay: `${index * 35}ms` }}><div className="cardTop"><span className="cardIcon" aria-hidden="true">{tool.icon}</span><span className="arrow" aria-hidden="true">↗</span></div><h4>{tool.name}</h4><p>{tool.desc}</p><div className="cardBottom"><span>{tool.tag}</span><span aria-hidden="true">↗</span></div></button>)}<nav className="pdfIndexLinks" aria-label="All PDF tools">{pdfTools.map((tool) => <a key={tool.id} href={`/pdf/${tool.id}`} onClick={(event) => { event.preventDefault(); choosePdf(tool); }}>{tool.name}</a>)}</nav></div></div><div className="otherCategory"><div className="categoryTitle"><span className="categoryGlyph doc" aria-hidden="true">≡</span><div><h3>Document tools</h3><p>From one format to another.</p></div><span className="soon">IN DEVELOPMENT</span></div><p className="devNote">Document conversion is being built and verified before release. The current version does not claim to support document operations.</p></div></section>
             <section className="bottomCta" id="how"><div className="ctaMark" aria-hidden="true">✳</div><div><h2>Your files stay <span>yours.</span></h2><p>Processing happens right in your browser. Your files aren't uploaded, stored, or shared.</p></div><a href="#tools">Find a tool <b aria-hidden="true">→</b></a></section>
           </>
         )}
