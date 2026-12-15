@@ -536,6 +536,7 @@ export default function App() {
             <section className="bottomCta" id="how"><div className="ctaMark" aria-hidden="true">✳</div><div><h2>Your files stay <span>yours.</span></h2><p>Processing happens right in your browser. Your files aren't uploaded, stored, or shared.</p></div><a href="#tools">Find a tool <b aria-hidden="true">→</b></a></section>
           </>
         )}
+        <nav className="seoLegalLinks" aria-label="Legal and project information"><a href="/about/">About</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a></nav>
         <footer><button className="brand" onClick={goHome} aria-label="FilePilot home"><span className="brandMark">F</span>filepilot<span className="brandDot">.</span></button><span>Useful tools. A little more peace of mind.</span><span>© 2026 FilePilot</span></footer>
       </main>
     </div>
