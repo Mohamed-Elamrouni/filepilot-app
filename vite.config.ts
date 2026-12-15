@@ -2,9 +2,9 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { pdfTools } from './src/core/pdf/types';
-import { pdfSeoContent } from './src/core/pdf/seo-content';
-import { imageSeoContent } from './src/core/image/seo-content';
+import { pdfTools } from './src/core/pdf/types.ts';
+import { pdfSeoContent } from './src/core/pdf/seo-content.ts';
+import { imageSeoContent } from './src/core/image/seo-content.ts';
 
 const siteUrl = 'https://filepilot-app.filepilot.workers.dev';
 
