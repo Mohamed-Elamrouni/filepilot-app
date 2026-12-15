@@ -435,7 +435,7 @@ test('workspace has no horizontal overflow on desktop and mobile', async ({ page
 test('Go back to tools returns directly to the Image Tools section from every tool', async ({ page }) => {
   const toolNames = [
     'Compress image', 'Resize image', 'JPG to PNG', 'PNG to JPG', 'WEBP to JPG', 'JPG to WEBP',
-    'PNG to WEBP', 'WEBP to PNG', 'Rotate image', 'Crop image', 'Image format converter', 'Batch image converter',
+    'PNG to WEBP', 'WEBP to PNG', 'Rotate image', 'Crop image', 'AVIF to JPG', 'Image format converter', 'Batch image converter',
   ];
   await page.goto('/');
 
