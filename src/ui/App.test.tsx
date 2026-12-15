@@ -96,7 +96,7 @@ describe('direct image tool routes and SEO', () => {
     expect(document.title).toBe('Compress images online for free | FilePilot');
     expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
       'href',
-      'https://filepilot-app.filepilot.workers.dev/image/compress',
+      'https://filepilot-app.filepilot.workers.dev/image/compress/',
     );
   });
 });
