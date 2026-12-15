@@ -32,4 +32,40 @@
   <url>
     <loc>https://filepilot-app.filepilot.workers.dev/pdf/to-pdf</loc>
   </url>
+  <url>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/compress</loc>
+  </url>
+  <url>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/resize</loc>
+  </url>
+  <url>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/jpg-to-png</loc>
+  </url>
+  <url>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/png-to-jpg</loc>
+  </url>
+  <url>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/webp-to-jpg</loc>
+  </url>
+  <url>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/jpg-to-webp</loc>
+  </url>
+  <url>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/png-to-webp</loc>
+  </url>
+  <url>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/webp-to-png</loc>
+  </url>
+  <url>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/rotate</loc>
+  </url>
+  <url>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/crop</loc>
+  </url>
+  <url>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/image-converter</loc>
+  </url>
+  <url>
+    <loc>https://filepilot-app.filepilot.workers.dev/image/batch-converter</loc>
+  </url>
 </urlset>
