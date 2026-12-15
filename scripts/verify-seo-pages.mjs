@@ -11,8 +11,8 @@ const homepage = await readFile(join(output, 'index.html'), 'utf8');
 const indexNowKey = await readFile(join(output, 'd5c47ee9e11c4634a7bdf039bd808352.txt'), 'utf8');
 if (indexNowKey.trim() !== 'd5c47ee9e11c4634a7bdf039bd808352') throw new Error('IndexNow verification key is missing or incorrect.');
 
-if (!homepage.includes('<title>Free PDF Converter &amp; Image Converter Online | FilePilot</title>')) throw new Error('Homepage SEO title is missing or does not match the current title.');
-if (!homepage.includes('<h1>Free online PDF and image tools</h1>')) throw new Error('Pre-rendered homepage content is missing.');
+if (!homepage.includes('<title>Free Online PDF &amp; Image Tools | FilePilot</title>')) throw new Error('Homepage SEO title is missing or does not match the current title.');
+if (!homepage.includes('<h1>Free PDF and Image Tools Online</h1>')) throw new Error('Pre-rendered homepage content is missing.');
 if (!homepage.includes('href="/pdf/merge/"') || !homepage.includes('href="/image/compress/"')) throw new Error('Homepage tool links are missing.');
 if (!robots.includes('/sitemap.xml')) throw new Error('robots.txt does not reference the sitemap.');
 for (const slug of ['about', 'privacy', 'terms']) {
