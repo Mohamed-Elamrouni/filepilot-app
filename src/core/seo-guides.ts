@@ -74,8 +74,8 @@ export const seoGuides: SeoGuide[] = [
     title: 'How to Convert AVIF to JPG Online',
     description: 'Learn why AVIF images may need to be converted to JPG, what quality and transparency changes to expect, and how to convert AVIF files in your browser.',
     intro: 'AVIF can produce compact images for modern websites, but some older apps, upload forms and workflows still expect JPG. Converting AVIF to JPEG can improve compatibility when you need a format that is widely accepted.',
-    toolHref: '/image/image-converter/',
-    toolLabel: 'Open the image format converter',
+    toolHref: '/image/avif-to-jpg/',
+    toolLabel: 'Convert AVIF to JPG',
     sections: [
       { heading: 'Why change AVIF to JPG?', paragraphs: [
         'AVIF is a modern image format designed for efficient compression. It can be a good choice for supported browsers and websites, but older software and some upload services may not recognize it. JPG remains one of the most widely supported image formats.',
