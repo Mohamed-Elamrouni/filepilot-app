@@ -104,7 +104,7 @@ export const pdfSeoContent: Record<string, PdfSeoInfo> = {
   },
   'to-pdf': {
     title: 'Text to PDF Converter Online',
-    description: 'Convert typed or pasted text to PDF online for free. Choose A4 or Letter page size, set the font size and download your document in your browser.'
+    description: 'Convert typed or pasted text to PDF online for free. Choose A4 or Letter page size, set the font size and download your document in your browser.',
     intro: 'Create a simple PDF document from text you type or paste. FilePilot automatically flows longer text across pages and supports English and Arabic text with its bundled font.',
     steps: ['Type or paste your text into the editor.', 'Choose A4 or Letter page size.', 'Set the font size for your document.', 'Create and download your PDF.'],
     faqs: [
