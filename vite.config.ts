@@ -190,7 +190,7 @@ function pdfSeoStaticPages(): Plugin {
         const toolLinks = Object.entries(imageSeoContent).map(([itemSlug, item]) =>
           '<a href="/image/' + itemSlug + '/">' + escapeHtml(item.name) + '</a>'
         ).join('');
-        const relatedGuideSlugs: Record<string, string[]> = { 'png-to-jpg': ['png-to-jpg'], 'jpg-to-png': ['jpg-to-png'], 'image-converter': ['avif-to-jpg'], 'batch-converter': ['avif-to-jpg'] };
+        const relatedGuideSlugs: Record<string, string[]> = { 'png-to-jpg': ['png-to-jpg'], 'jpg-to-png': ['jpg-to-png'], 'image-converter': ['avif-to-jpg'], 'batch-converter': ['avif-to-jpg'], 'avif-to-jpg': ['avif-to-jpg'] };
         const relatedGuideLinks = (relatedGuideSlugs[slug] ?? []).map((guideSlug) => {
           const guide = seoGuides.find((item) => item.slug === guideSlug);
           return guide ? '<a href="/guides/' + guide.slug + '/">' + escapeHtml(guide.title) + '</a>' : '';
