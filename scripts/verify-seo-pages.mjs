@@ -4,7 +4,7 @@ import { join } from 'node:path';
 const output = 'dist';
 const pdfSlugs = ['merge', 'images', 'combine', 'split', 'rotate', 'extract', 'compress', 'resize', 'to-text', 'to-pdf'];
 const imageSlugs = ['compress', 'resize', 'jpg-to-png', 'png-to-jpg', 'webp-to-jpg', 'jpg-to-webp', 'png-to-webp', 'webp-to-png', 'rotate', 'crop', 'image-converter', 'batch-converter', 'avif-to-jpg'];
-const guideSlugs = ['png-to-jpg', 'jpg-to-png', 'avif-to-jpg', 'reduce-pdf-size', 'pdf-to-text'];
+const guideSlugs = ['png-to-jpg', 'jpg-to-png', 'avif-to-jpg', 'reduce-pdf-size', 'pdf-to-text', 'png-to-pdf'];
 const sitemap = await readFile(join(output, 'sitemap.xml'), 'utf8');
 const robots = await readFile(join(output, 'robots.txt'), 'utf8');
 const homepage = await readFile(join(output, 'index.html'), 'utf8');
