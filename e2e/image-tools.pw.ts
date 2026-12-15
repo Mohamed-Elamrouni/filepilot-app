@@ -410,6 +410,20 @@ test('general converter accepts a valid AVIF fixture, decodes it, and downloads 
   expect(bytes.equals(output.bytes)).toBe(true);
 });
 
+test('dedicated AVIF to JPG tool decodes AVIF and creates a valid JPEG', async ({ page }) => {
+  const avif = await readFile(new URL('./fixtures/red.avif', import.meta.url));
+  await openTool(page, 'AVIF to JPG');
+  await uploadAndProcess(page, [{ name: 'red.avif', mimeType: 'image/avif', buffer: avif }]);
+  const output = await inspectOutput(page);
+  expect(output.type).toBe('image/jpeg');
+  expect(hasSignature(output.bytes, 'image/jpeg')).toBe(true);
+  const downloadPromise = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download red.jpg' }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe('red.jpg');
+  expect(hasSignature(await readDownload(download), 'image/jpeg')).toBe(true);
+});
+
 test('PNG to JPG flattens transparent pixels onto the advertised white background', async ({ page }) => {
   await openTool(page, 'PNG to JPG');
   await uploadAndProcess(page, [await makeFixture(page, { width: 80, height: 40, pattern: 'transparent' })]);
