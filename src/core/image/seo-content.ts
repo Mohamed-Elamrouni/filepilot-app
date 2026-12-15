@@ -10,8 +10,8 @@ export type ImageSeoInfo = {
 export const imageSeoContent: Record<string, ImageSeoInfo> = {
   compress: {
     name: 'Compress Image',
-    title: 'Compress Images Online for Free',
-    description: 'Free online image compressor for JPG, PNG, WEBP, GIF and AVIF. Convert images to WEBP, adjust quality, compare file sizes and download privately in your browser.',
+    title: 'Image Compressor: Compress Images Online Free',
+    description: 'Compress images online with a free image compressor for JPG, PNG, WEBP, GIF and AVIF. Reduce image file size by converting to WEBP, adjust quality and compare results in your browser.',
     intro: 'Reduce image file sizes for websites, email and sharing. FilePilot converts supported JPG, PNG, WEBP, GIF and AVIF images to WEBP, lets you adjust output quality, and reports the actual result for each file. Compression results depend on image content and settings.',
     steps: ['Choose one or more JPG, PNG, WEBP, GIF or AVIF images.', 'Adjust the output quality to balance file size and image appearance.', 'Process the images in your browser.', 'Compare the original and output sizes, then download the WEBP files.'],
     faqs: [
@@ -22,8 +22,8 @@ export const imageSeoContent: Record<string, ImageSeoInfo> = {
   },
   resize: {
     name: 'Resize Image',
-    title: 'Resize Images Online | Free Image Resizer',
-    description: 'Resize images online to custom width and height in pixels. Free image resizer that creates PNG files locally in your browser, with no upload required.',
+    title: 'Free Image Resizer: Resize Images Online',
+    description: 'Resize images online with a free image resizer. Change image size to custom width and height in pixels, then download the PNG result. Files are processed in your browser.',
     intro: 'Change an image’s width and height to fit a website, document or project. Enter the dimensions in pixels and FilePilot creates a PNG output directly in your browser.',
     steps: ['Choose an image from your device.', 'Enter the output width and/or height in pixels.', 'Review the dimensions and process the image.', 'Download the resized PNG.'],
     faqs: [
@@ -34,8 +34,8 @@ export const imageSeoContent: Record<string, ImageSeoInfo> = {
   },
   'jpg-to-png': {
     name: 'JPG to PNG',
-    title: 'Convert JPG to PNG online',
-    description: 'Convert JPEG and JPG images to PNG online for free. No software installation or upload required; convert images privately in your browser.',
+    title: 'JPG to PNG Converter Online | Free Image Conversion',
+    description: 'Convert JPG to PNG online for free with this JPG to PNG converter. Create PNG images from JPEG files without installing software or uploading your images.',
     intro: 'Turn JPEG photos into PNG files when you need the PNG format for editing, documents or compatible applications. Select JPEG images and download the converted PNG results.',
     steps: ['Choose one or more JPG or JPEG images.', 'Start the conversion to PNG.', 'Wait for browser processing to finish.', 'Download your PNG images.'],
     faqs: [
@@ -46,8 +46,8 @@ export const imageSeoContent: Record<string, ImageSeoInfo> = {
   },
   'png-to-jpg': {
     name: 'PNG to JPG',
-    title: 'Convert PNG to JPG online',
-    description: 'Convert PNG images to JPG online for free. FilePilot creates JPEG images with a white background where transparency is present.',
+    title: 'PNG to JPG Converter Online | Free Image Conversion',
+    description: 'Convert PNG to JPG online for free. This PNG to JPG converter creates JPEG images and fills transparent areas with a white background.',
     intro: 'Create JPEG versions of PNG images for websites, forms and services that require JPG files. Transparent areas are filled with a white background in the resulting JPEG.',
     steps: ['Choose one or more PNG images.', 'Start PNG to JPG conversion.', 'Wait for the conversion to finish.', 'Download the JPG files.'],
     faqs: [
@@ -58,8 +58,8 @@ export const imageSeoContent: Record<string, ImageSeoInfo> = {
   },
   'webp-to-jpg': {
     name: 'WEBP to JPG',
-    title: 'Convert WEBP to JPG online',
-    description: 'Convert WEBP images to JPG online for free. Create JPEG files for compatibility with websites, apps and devices in your browser.',
+    title: 'WEBP to JPG Converter Online | Free Image Conversion',
+    description: 'Convert WEBP to JPG online for free with this WEBP to JPG converter. Create JPG images for websites, apps and devices; processing stays in your browser.',
     intro: 'Convert WEBP images into widely supported JPG files. Choose WEBP images from your device and download JPEG versions without installing a converter.',
     steps: ['Select one or more WEBP images.', 'Start the WEBP to JPG conversion.', 'Wait for processing to complete.', 'Download the JPG images.'],
     faqs: [
