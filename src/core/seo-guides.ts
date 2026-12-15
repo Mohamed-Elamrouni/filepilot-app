@@ -128,6 +128,35 @@ export const seoGuides: SeoGuide[] = [
     ]
   },
   {
+    slug: 'png-to-pdf',
+    title: 'How to Convert PNG to PDF Online',
+    description: 'Turn one or more PNG images into a PDF, arrange the page order, choose page fitting, and download a document created in your browser.',
+    intro: 'A PNG image is useful on its own, but many forms, applications and document workflows ask for a PDF. Converting PNG files to PDF places images into a document that is easier to share, print and submit.',
+    toolHref: '/pdf/images/',
+    toolLabel: 'Convert images to PDF',
+    sections: [
+      { heading: 'When should you convert PNG to PDF?', paragraphs: [
+        'Use PNG to PDF when you need to submit a screenshot, diagram, scanned image or graphic as a document. PDF is widely accepted for applications, email attachments and printing, while PNG remains a convenient source format for individual images.',
+        'If you have several images, putting them into one PDF can make the pages easier to review and keep together. Check the order before creating the document, especially when the images represent steps, receipts or pages of a form.'
+      ] },
+      { heading: 'Choose page fitting and image order', paragraphs: [
+        'An image can be placed on a PDF page at its original proportions, fitted within the page, or arranged according to the options offered by the converter. The right choice depends on whether you want the whole image visible or want it to fill more of the page.',
+        'Wide screenshots and tall phone images have different proportions from standard paper sizes. Preview the result where possible and make sure important edges, labels and small text remain visible after fitting.'
+      ] },
+      { heading: 'Prepare PNG files before converting', paragraphs: [
+        'Crop unnecessary borders and rotate images upright before making the PDF. If an image is extremely large, resizing it to a sensible pixel dimension can reduce the amount of image data embedded in the document. Keep an original copy if you may need the full-resolution image later.',
+        'FilePilot accepts JPG, PNG and WEBP images in its Images to PDF tool. Select the images, arrange them in the intended order, choose the page fitting option and create the PDF locally in your browser.'
+      ], bullets: ['Use one PDF for a set of related images or document pages.', 'Arrange files in reading order before creating the PDF.', 'Check small text and image edges after fitting to the page.', 'Keep the original PNG files as a backup.'] }
+    ],
+    steps: ['Open FilePilot Images to PDF and select your PNG files.', 'Arrange the images in the order they should appear in the PDF.', 'Choose the page fitting option and create the PDF.', 'Review the pages and download the finished document.'],
+    faqs: [
+      { question: 'Can I convert multiple PNG images into one PDF?', answer: 'Yes. Select multiple PNG images, arrange their order and create one PDF document.' },
+      { question: 'Will the PDF keep the original image quality?', answer: 'The PDF embeds the selected images, but the final appearance depends on the page fitting and the source image dimensions. Review the output before sharing.' },
+      { question: 'Can I change the order of PNG images?', answer: 'Yes. Arrange the images in the intended page order before creating the PDF.' },
+      { question: 'Can I combine PNG, JPG and WEBP images in one PDF?', answer: 'FilePilot Images to PDF accepts JPG, PNG and WEBP images, so you can combine supported image formats in one document.' }
+    ]
+  },
+  {
     slug: 'pdf-to-text',
     title: 'How to Convert PDF to Text',
     description: 'Extract selectable text from a PDF, copy or download it as a TXT file, and understand why scanned PDFs need OCR.',
