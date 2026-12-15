@@ -4,6 +4,7 @@ import { join } from 'node:path';
 const output = 'dist';
 const pdfSlugs = ['merge', 'images', 'combine', 'split', 'rotate', 'extract', 'compress', 'resize', 'to-text', 'to-pdf'];
 const imageSlugs = ['compress', 'resize', 'jpg-to-png', 'png-to-jpg', 'webp-to-jpg', 'jpg-to-webp', 'png-to-webp', 'webp-to-png', 'rotate', 'crop', 'image-converter', 'batch-converter'];
+const guideSlugs = ['png-to-jpg', 'jpg-to-png', 'avif-to-jpg', 'reduce-pdf-size', 'pdf-to-text'];
 const sitemap = await readFile(join(output, 'sitemap.xml'), 'utf8');
 const robots = await readFile(join(output, 'robots.txt'), 'utf8');
 const homepage = await readFile(join(output, 'index.html'), 'utf8');
@@ -22,6 +23,17 @@ for (const slug of ['about', 'privacy', 'terms']) {
   if (!sitemap.includes('<loc>' + canonical + '</loc>')) throw new Error(slug + ': URL is missing from sitemap.');
 }
 
+for (const slug of guideSlugs) {
+  const file = join(output, 'guides', slug, 'index.html');
+  await stat(file);
+  const html = await readFile(file, 'utf8');
+  const canonical = 'https://filepilot-app.filepilot.workers.dev/guides/' + slug + '/';
+  if (!html.includes('<h1>') || !html.includes('Frequently asked questions')) throw new Error('guides/' + slug + ': guide content is missing.');
+  if (!html.includes('rel="canonical" href="' + canonical + '"')) throw new Error('guides/' + slug + ': canonical URL is missing or incorrect.');
+  if (/<script type="module"|rel="modulepreload"/i.test(html)) throw new Error('guides/' + slug + ': informational guide should not load the application bundle.');
+  if (!sitemap.includes('<loc>' + canonical + '</loc>')) throw new Error('guides/' + slug + ': URL is missing from sitemap.');
+}
+
 for (const [kind, slugs] of [['pdf', pdfSlugs], ['image', imageSlugs]]) {
   for (const slug of slugs) {
     const file = join(output, kind, slug, 'index.html');
@@ -35,4 +47,5 @@ for (const [kind, slugs] of [['pdf', pdfSlugs], ['image', imageSlugs]]) {
     if (!sitemap.includes('<loc>' + canonical + '</loc>')) throw new Error(kind + '/' + slug + ': URL is missing from sitemap.');
   }
 }
-console.log('SEO build verification passed: homepage, ' + pdfSlugs.length + ' PDF pages and ' + imageSlugs.length + ' image pages and 3 legal pages are present.');
+if (!homepage.includes('File help guides')) throw new Error('Homepage guide links are missing.');
+console.log('SEO build verification passed: homepage, ' + pdfSlugs.length + ' PDF pages, ' + imageSlugs.length + ' image pages, ' + guideSlugs.length + ' guides and 3 legal pages are present.');
