@@ -71,7 +71,7 @@ export const pdfSeoContent: Record<string, PdfSeoInfo> = {
   },
   compress: {
     title: 'Compress PDF Online & Reduce PDF File Size',
-    description: 'Compress PDF files online and try to reduce PDF size with free browser-based optimization. Compare the original and output; file-size reductions depend on the PDF.',
+    description: 'Optimize PDF files online and compare the output size. Results vary by document; processing happens in your browser.',
     intro: 'Make a PDF easier to share or store by trying FilePilot PDF compression. Choose a compression level, process the document, and compare the actual output size with the original. Compression results depend on the contents of each PDF, so a smaller file is not guaranteed.',
     steps: ['Choose a PDF file up to the supported size limit.', 'Select a compression level.', 'Start compression and wait for the result.', 'Compare the original and output sizes, then download the result if it meets your needs.'],
     faqs: [
