@@ -232,3 +232,6 @@ footer{font-size:12px}
   .toolGrid .toolCard .cardBottom{gap:10px}
   .pdfPreview{padding:10px}
 }
+
+.brandMark svg{display:block;width:20px;height:20px;flex:none}
+footer .brandMark svg{width:16px;height:16px}
