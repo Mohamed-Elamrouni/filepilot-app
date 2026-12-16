@@ -391,7 +391,7 @@ export default function App() {
     <div className="app">
       <header className="nav">
         <button className="brand" onClick={goHome} aria-label="FilePilot home">
-          <span className="brandMark">F</span>filepilot<span className="brandDot">.</span>
+          <span className="brandMark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M10 7h29v7H18v9h18v7H18v11h-8z" fill="#0b0c11"/></svg></span>filepilot<span className="brandDot">.</span>
         </button>
         <nav aria-label="Main navigation"><a href="#tools">Tools</a><a href="#how">How it works</a></nav>
         <span className="local"><i aria-hidden="true" /> Files stay on your device</span>
@@ -576,7 +576,7 @@ export default function App() {
           </>
         )}
         <nav className="seoLegalLinks" aria-label="Legal and project information"><a href="/about/">About</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a></nav>
-        <footer><button className="brand" onClick={goHome} aria-label="FilePilot home"><span className="brandMark">F</span>filepilot<span className="brandDot">.</span></button><span>Useful tools. A little more peace of mind.</span><span>© 2026 FilePilot</span></footer>
+        <footer><button className="brand" onClick={goHome} aria-label="FilePilot home"><span className="brandMark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M10 7h29v7H18v9h18v7H18v11h-8z" fill="#0b0c11"/></svg></span>filepilot<span className="brandDot">.</span></button><span>Useful tools. A little more peace of mind.</span><span>© 2026 FilePilot</span></footer>
       </main>
     </div>
   );
