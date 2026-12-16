@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('direct PDF tool URL opens the real tool and its SEO content', async ({ page }) => {
   await page.goto('/pdf/compress/');
   await expect(page.getByRole('heading', { name: 'Compress PDF', level: 1 })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Compress PDF Online | Reduce PDF File Size' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Compress PDF Online & Reduce PDF File Size' })).toBeVisible();
   await expect(page).toHaveTitle('Compress PDF Online | Reduce PDF File Size | FilePilot');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
@@ -14,7 +14,7 @@ test('direct PDF tool URL opens the real tool and its SEO content', async ({ pag
 test('direct image tool URL opens the real tool and its SEO content', async ({ page }) => {
   await page.goto('/image/compress/');
   await expect(page.getByRole('heading', { name: 'Compress image', level: 1 })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Compress Images Online for Free' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Image Compressor: Compress Images Online Free' })).toBeVisible();
   await expect(page).toHaveTitle('Compress Images Online for Free | FilePilot');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
