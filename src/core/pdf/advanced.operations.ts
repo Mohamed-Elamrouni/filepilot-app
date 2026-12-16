@@ -104,7 +104,7 @@ async function textToPdf(operation: Extract<PdfAdvancedOperation, { kind: 'text-
   const unicodeFontData = fontkit.create(unicodeBytes);
   const unsupportedCharacters = [...new Set([...operation.text].filter((character) => !/[\r\n\f\t]/u.test(character) && !unicodeFontData.characterSet.includes(character.codePointAt(0)!)))];
   if (unsupportedCharacters.length) throw new Error(`The embedded font does not include these characters: ${unsupportedCharacters.slice(0, 8).join(' ')}. Remove them or use standard Arabic and Latin text.`);
-  const unicodeFont = await document.embedFont(unicodeBytes, { subset: true });
+  const unicodeFont = await document.embedFont(unicodeBytes, { subset: false });
 
   const [pageWidth, pageHeight] = operation.pageSize === 'A4' ? PageSizes.A4 : PageSizes.Letter;
   const margin = 54;
