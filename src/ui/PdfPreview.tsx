@@ -54,7 +54,7 @@ export default function PdfPreview({ bytes }: Props) {
         if (!context) throw new Error('Canvas preview is unavailable in this browser.');
         canvas.width = Math.ceil(viewport.width);
         canvas.height = Math.ceil(viewport.height);
-        renderTask = pdfPage.render({ canvasContext: context, viewport });
+        renderTask = pdfPage.render({ canvas, canvasContext: context, viewport });
         await renderTask.promise;
       } catch (reason) {
         if (active && !(reason instanceof Error && reason.name === 'RenderingCancelledException')) {
