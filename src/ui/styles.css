@@ -193,3 +193,42 @@ footer{font-size:12px}
 .seoLegalLinks{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin:28px auto 0;padding:18px 0;border-top:1px solid #302d3a;color:#aaa5b7;font-size:13px}
 .seoLegalLinks a{color:#bdb4e6}
 .seoLegalLinks a:hover{color:#eeeaff;text-decoration:underline}
+
+
+/* PDF preview */
+.pdfOutputGroup{display:grid;gap:12px}
+.pdfPreview{margin-top:14px;padding:14px;border:1px solid #383442;border-radius:10px;background:#17171f}
+.pdfPreviewHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;color:#e8e5f2;font-size:14px}
+.pdfPreviewHeader span,.pdfPreviewMessage{color:#aaa8b7;font-size:12px}
+.pdfPreviewCanvasWrap{display:flex;justify-content:center;align-items:flex-start;max-height:680px;overflow:auto;padding:12px;background:#24232c;border-radius:8px}
+.pdfPreviewCanvasWrap canvas{display:block;max-width:100%;height:auto;background:#fff;box-shadow:0 5px 22px #0007}
+.pdfPreviewControls{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:12px;color:#c9c5d8;font-size:12px}
+.pdfPreviewControls button{min-height:38px;padding:7px 13px;border:1px solid #4b465a;border-radius:7px;background:#252331;color:#e5e0f5;font-weight:650}
+.pdfPreviewControls button:disabled{opacity:.4;cursor:not-allowed}
+.pdfPreviewError{padding:10px 12px;border:1px solid #764148;border-radius:8px;background:#3b2227;color:#ffc1c4;font-size:12px}
+
+/* Center homepage content and avoid staggered first-load layout flashes */
+.toolsSection{max-width:1120px;padding-inline:clamp(20px,4vw,48px)}
+.sectionIntro{display:block;text-align:center}
+.sectionIntro>p{max-width:620px;margin:16px auto 0}
+.sectionIntro h2{margin-inline:auto}
+.categoryTitle{justify-content:center}
+.categoryTitle .count,.categoryTitle .soon{margin-left:12px}
+.toolGrid .toolCard{text-align:center;animation:none}
+.toolGrid .toolCard .cardTop{justify-content:center;position:relative}
+.toolGrid .toolCard .cardTop .arrow{position:absolute;right:0}
+.toolGrid .toolCard .cardBottom{justify-content:center;gap:16px}
+.devNote{text-align:center;margin:0 auto;max-width:640px}
+.guidesCategory .sectionIntro{margin-bottom:28px}
+.brandMark{font-family:Arial,Helvetica,sans-serif;font-style:normal;line-height:1;font-weight:800}
+@media(max-width:760px){
+  .categoryTitle{flex-wrap:wrap}
+  .categoryTitle .count,.categoryTitle .soon{margin-left:auto}
+  .pdfPreviewCanvasWrap{max-height:560px;padding:8px}
+}
+@media(max-width:430px){
+  .sectionIntro h2{margin-inline:auto}
+  .sectionIntro>p{margin-top:14px}
+  .toolGrid .toolCard .cardBottom{gap:10px}
+  .pdfPreview{padding:10px}
+}
