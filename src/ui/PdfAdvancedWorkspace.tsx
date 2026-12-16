@@ -3,6 +3,7 @@ import type { ChangeEvent, DragEvent } from 'react';
 import { formatBytes } from '../core/image';
 import { decodePdfText, inspectPdf } from '../core/pdf/pdfjs';
 import type { PdfAdvancedOperation, PdfAdvancedResponse, PdfOutput, PdfTool } from '../core/pdf/types';
+import PdfPreview from './PdfPreview';
 
 type Props = { tool: PdfTool; onBack: () => void };
 type ReadyOutput = PdfOutput & { blob: Blob; url: string };
@@ -264,6 +265,8 @@ export default function PdfAdvancedWorkspace({ tool, onBack }: Props) {
             </div>}
             {tool.id === 'resize' && <p className="pdfHelp">All {output.pageCount} pages now use {pageSize} {orientation}. Content was scaled proportionally and centered to fit.</p>}
           </div>}
+
+          {output && <PdfPreview bytes={output.bytes} />}
 
           {extractedPages && <div className="textExtractionResult">
             <div className="textResultActions"><b>{extractedPages.length} {extractedPages.length === 1 ? 'page' : 'pages'} read</b><div><button type="button" className="secondary smallAction" onClick={() => void copy(extractedPages.map((pageText, index) => `--- Page ${index + 1} ---\n${pageText}`).join('\n\n'), 'All pages')}>Copy all text</button><button type="button" className="primary smallAction" onClick={downloadText}>Download TXT</button></div></div>
