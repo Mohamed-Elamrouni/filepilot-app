@@ -4,6 +4,7 @@ import { formatBytes } from '../core/image';
 import { parsePageRangeGroups } from '../core/pdf/ranges';
 import { inspectPdf } from '../core/pdf/pdfjs';
 import type { PdfInput, PdfOperation, PdfOutput, PdfTool } from '../core/pdf/types';
+import PdfPreview from './PdfPreview';
 
 type QueuedFile = {
   id: string;
@@ -280,10 +281,13 @@ export default function PdfWorkspace({ tool, onBack }: Props) {
           </div>}
 
           {outputs.length > 0 && <div className="fileList" aria-label="Generated PDF files">
-            {outputs.map((output) => <div className="fileRow" key={output.url}>
-              <span className="fileIcon pdfFileIcon" aria-hidden="true">✓</span>
-              <span className="fileName"><b>{output.name}</b><small>{formatBytes(output.blob.size)} · {output.pageCount} {output.pageCount === 1 ? 'page' : 'pages'} · Verified PDF</small></span>
-              <button type="button" className="download" aria-label={`Download ${output.name}`} onClick={() => download(output)}>↓</button>
+            {outputs.map((output) => <div className="pdfOutputGroup" key={output.url}>
+              <div className="fileRow">
+                <span className="fileIcon pdfFileIcon" aria-hidden="true">✓</span>
+                <span className="fileName"><b>{output.name}</b><small>{formatBytes(output.blob.size)} · {output.pageCount} {output.pageCount === 1 ? 'page' : 'pages'} · Verified PDF</small></span>
+                <button type="button" className="download" aria-label={`Download ${output.name}`} onClick={() => download(output)}>↓</button>
+              </div>
+              <PdfPreview bytes={output.bytes} />
             </div>)}
           </div>}
           <div className="panelFoot"><span>🔒 Files stay on this device</span>{(items.length > 0 || outputs.length > 0) && <button className="startOver" onClick={reset} disabled={working}>Start over</button>}</div>
