@@ -280,7 +280,7 @@ export default function App() {
     [query],
   );
   const filteredPdf = useMemo(
-    () => pdfTools.map((tool) => ({ tool, score: searchScore(tool.name, tool.desc, searchAliases[tool.id] ?? '', query) }))
+    () => pdfTools.map((tool) => ({ tool, score: searchScore(tool.name, tool.desc, searchAliases['pdf:' + tool.id] ?? '', query) }))
       .filter((item) => !query.trim() || item.score > 0)
       .sort((a, b) => b.score - a.score)
       .map((item) => item.tool),
@@ -296,8 +296,8 @@ export default function App() {
       return;
     }
     if (!firstImage && !firstPdf) return;
-    const imageScore = firstImage ? searchScore(firstImage.name, firstImage.desc, searchAliases[firstImage.id] ?? '', query) : -1;
-    const pdfScore = firstPdf ? searchScore(firstPdf.name, firstPdf.desc, searchAliases[firstPdf.id] ?? '', query) : -1;
+    const imageScore = firstImage ? searchScore(firstImage.name, firstImage.desc, searchAliases['image:' + firstImage.id] ?? '', query) : -1;
+    const pdfScore = firstPdf ? searchScore(firstPdf.name, firstPdf.desc, searchAliases['pdf:' + firstPdf.id] ?? '', query) : -1;
     if (pdfScore > imageScore) choosePdf(firstPdf!);
     else choose(firstImage!);
   }
