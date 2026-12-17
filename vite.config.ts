@@ -108,7 +108,7 @@ function pdfSeoStaticPages(): Plugin {
       };
       homepage = homepage.replace('</head>', '<script type="application/ld+json">' +
         JSON.stringify(homeSchema).replace(/</g, '\\u003c') +
-        '</script>\\n</head>');
+        '</script>\n</head>');
       await writeFile(resolve(outputDirectory, 'index.html'), homepage, 'utf8');
       for (const legalPage of legalPages) {
         const canonical = siteUrl + '/' + legalPage.slug + '/';
