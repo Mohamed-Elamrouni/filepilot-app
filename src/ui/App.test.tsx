@@ -100,3 +100,34 @@ describe('direct image tool routes and SEO', () => {
     );
   });
 });
+
+
+describe('homepage tool search', () => {
+  it('finds a tool from a task description and opens it on submit', () => {
+    render(<App />);
+    const search = screen.getByRole('searchbox', { name: 'Search tools by task or file type' });
+    fireEvent.change(search, { target: { value: 'reduce image file size' } });
+    expect(screen.getByRole('heading', { name: 'Compress image' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Find a tool' }));
+    expect(screen.getByRole('heading', { name: 'Compress image' })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/image/compress/');
+  });
+
+  it('finds PDF tools from natural language and supports Enter', () => {
+    render(<App />);
+    const search = screen.getByRole('searchbox', { name: 'Search tools by task or file type' });
+    fireEvent.change(search, { target: { value: 'put two pdf files together' } });
+    expect(screen.getByRole('heading', { name: 'Merge PDF' })).toBeInTheDocument();
+    fireEvent.submit(search.closest('form')!);
+    expect(window.location.pathname).toBe('/pdf/merge/');
+  });
+
+  it('clears the query with the visible clear button', () => {
+    render(<App />);
+    const search = screen.getByRole('searchbox', { name: 'Search tools by task or file type' });
+    fireEvent.change(search, { target: { value: 'compress' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Clear search' }));
+    expect(search).toHaveValue('');
+    expect(screen.getAllByRole('heading', { name: 'Image tools' })).toHaveLength(1);
+  });
+});
