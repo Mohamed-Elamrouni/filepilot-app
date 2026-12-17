@@ -290,15 +290,29 @@ export default function App() {
     const accepted: File[] = [];
     const rejected: string[] = [];
     const allowedTypes = selected.acceptedTypes ?? imageTypes;
+    const maxFiles = 30;
+    const maxBatchBytes = 100 * 1024 * 1024;
+    let selectedCount = files.length;
+    let selectedBytes = files.reduce((total, file) => total + file.size, 0);
     for (const file of Array.from(incoming)) {
       try {
         validateImage(file, undefined, allowedTypes);
+        if (selectedCount >= maxFiles) {
+          rejected.push(`${file.name}: You can select up to ${maxFiles} images per batch.`);
+          continue;
+        }
+        if (selectedBytes + file.size > maxBatchBytes) {
+          rejected.push(`${file.name}: The combined image selection must be 100 MB or smaller.`);
+          continue;
+        }
         accepted.push(file);
+        selectedCount += 1;
+        selectedBytes += file.size;
       } catch (reason) {
         rejected.push(reason instanceof Error ? `${file.name}: ${reason.message}` : `${file.name}: This file is not supported.`);
       }
     }
-    if (accepted.length) setFiles((current) => [...current, ...accepted].slice(0, 30));
+    if (accepted.length) setFiles((current) => [...current, ...accepted].slice(0, maxFiles));
     if (rejected.length) setError(rejected.join(' '));
   }
 
