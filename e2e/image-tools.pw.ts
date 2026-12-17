@@ -217,6 +217,34 @@ for (const [tool, inputType, outputType, outputName] of conversions) {
   });
 }
 
+test('image selection enforces the 30-file batch limit and reports extra files', async ({ page }) => {
+  await openTool(page, 'Compress image');
+  const fixture = await makeFixture(page);
+  const files = Array.from({ length: 31 }, (_, index) => ({ ...fixture, name: `image-${index + 1}.png` }));
+  await page.locator('input[type=file]').setInputFiles(files);
+  await expect(page.locator('.fileList .fileRow')).toHaveCount(30);
+  await expect(page.locator('.error')).toContainText('image-31.png');
+  await expect(page.locator('.error')).toContainText('up to 30 images per batch');
+});
+
+test('image selection enforces a 100 MB combined size limit', async ({ page }) => {
+  await openTool(page, 'Compress image');
+  const fixture = await makeFixture(page);
+  await page.locator('input[type=file]').evaluate((input: HTMLInputElement, bytes: number[]) => {
+    const transfer = new DataTransfer();
+    for (const name of ['first.png', 'second.png']) {
+      const file = new File([Uint8Array.from(bytes)], name, { type: 'image/png' });
+      Object.defineProperty(file, 'size', { value: 60 * 1024 * 1024 });
+      transfer.items.add(file);
+    }
+    input.files = transfer.files;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  }, Array.from(fixture.buffer));
+  await expect(page.locator('.fileList .fileRow')).toHaveCount(1);
+  await expect(page.locator('.error')).toContainText('second.png');
+  await expect(page.locator('.error')).toContainText('combined image selection must be 100 MB or smaller');
+});
+
 test('compression compares actual bytes at different qualities on a detailed large source', async ({ page }) => {
   await openTool(page, 'Compress image');
   await expect(page.locator('#quality-help')).toContainText('100% means maximum image quality, not maximum compression');
