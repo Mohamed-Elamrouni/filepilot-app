@@ -1,6 +1,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://filepilot-app.filepilot.workers.dev/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://filepilot-app.filepilot.workers.dev/pdf/merge/</loc>
@@ -22,6 +23,7 @@
   </url>
   <url>
     <loc>https://filepilot-app.filepilot.workers.dev/pdf/compress/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://filepilot-app.filepilot.workers.dev/pdf/resize/</loc>
@@ -31,9 +33,11 @@
   </url>
   <url>
     <loc>https://filepilot-app.filepilot.workers.dev/pdf/to-pdf/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://filepilot-app.filepilot.workers.dev/image/compress/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://filepilot-app.filepilot.workers.dev/image/resize/</loc>
@@ -70,6 +74,7 @@
   </url>
   <url>
     <loc>https://filepilot-app.filepilot.workers.dev/image/batch-converter/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://filepilot-app.filepilot.workers.dev/about/</loc>
