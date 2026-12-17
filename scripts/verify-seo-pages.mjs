@@ -15,6 +15,13 @@ if (!homepage.includes('<title>Free Online PDF &amp; Image Tools | FilePilot</ti
 if (!homepage.includes('<h1>Free PDF and Image Tools Online</h1>')) throw new Error('Pre-rendered homepage content is missing.');
 if (!homepage.includes('href="/pdf/merge/"') || !homepage.includes('href="/image/compress/"')) throw new Error('Homepage tool links are missing.');
 if (!robots.includes('/sitemap.xml')) throw new Error('robots.txt does not reference the sitemap.');
+for (const path of ['/', '/pdf/to-pdf/', '/pdf/compress/', '/image/compress/', '/image/batch-converter/']) {
+  const marker = '<loc>https://filepilot-app.filepilot.workers.dev' + path + '</loc>';
+  const locationIndex = sitemap.indexOf(marker);
+  if (locationIndex < 0) throw new Error(path + ': refreshed URL is missing from sitemap.');
+  const urlBlock = sitemap.slice(sitemap.lastIndexOf('<url>', locationIndex), sitemap.indexOf('</url>', locationIndex));
+  if (!urlBlock.includes('<lastmod>2026-12-17</lastmod>')) throw new Error(path + ': lastmod is missing or stale.');
+}
 for (const slug of ['about', 'privacy', 'terms']) {
   const file = join(output, slug, 'index.html');
   await stat(file);
