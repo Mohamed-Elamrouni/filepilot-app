@@ -98,6 +98,9 @@ function drawVisualLine(page: ReturnType<PDFDocument['addPage']>, text: string, 
 
 async function textToPdf(operation: Extract<PdfAdvancedOperation, { kind: 'text-to-pdf' }>, onProgress?: Progress) {
   if (!operation.text.trim()) throw new Error('Type or paste some text before creating a PDF.');
+  if (/[\u0600-\u08ff\ufb50-\ufdff\ufe70-\ufeff]/u.test(operation.text)) {
+    throw new Error('Text to PDF currently supports English only. Remove Arabic text and try again.');
+  }
   const document = await PDFDocument.create();
   document.registerFontkit(fontkit);
   const unicodeBytes = await loadFont('/fonts/Amiri-Regular.ttf');
