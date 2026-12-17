@@ -233,29 +233,29 @@ export default function App() {
   }, []);
 
   const searchAliases: Record<string, string> = {
-    compress: 'shrink reduce smaller reduce file size optimize image photo',
-    resize: 'change dimensions resolution make bigger smaller width height pixels',
-    'jpg-to-png': 'convert jpeg jpg to png change format',
-    'png-to-jpg': 'convert png to jpeg jpg change format',
-    'webp-to-jpg': 'convert webp to jpeg jpg change format',
-    'jpg-to-webp': 'convert jpeg jpg to webp change format',
-    'png-to-webp': 'convert png to webp change format',
-    'webp-to-png': 'convert webp to png change format',
-    rotate: 'turn spin orientation sideways upside down image photo',
-    crop: 'cut trim remove edges image photo dimensions',
-    'avif-to-jpg': 'convert avif to jpeg jpg compatibility',
-    'image-converter': 'convert image photo format file type jpg png webp avif',
-    'batch-converter': 'multiple many images photos bulk convert batch format',
-    merge: 'combine join put together multiple pdf documents files',
-    images: 'pictures photos jpg png webp turn make create export pdf',
-    combine: 'join merge mix images pictures photos and pdf documents',
-    split: 'separate divide break pdf pages into files',
-    rotate: 'turn orientation sideways upside down pages pdf',
-    extract: 'save select pull out copy pages from pdf',
-    compress: 'shrink reduce smaller optimize pdf file size',
-    resize: 'change paper page dimensions size a4 letter pdf',
-    'to-text': 'extract copy get read text from pdf document',
-    'to-pdf': 'create make generate pdf from text words writing',
+    'image:compress': 'shrink reduce smaller reduce file size optimize image photo',
+    'image:resize': 'change dimensions resolution make bigger smaller width height pixels',
+    'image:jpg-to-png': 'convert jpeg jpg to png change format',
+    'image:png-to-jpg': 'convert png to jpeg jpg change format',
+    'image:webp-to-jpg': 'convert webp to jpeg jpg change format',
+    'image:jpg-to-webp': 'convert jpeg jpg to webp change format',
+    'image:png-to-webp': 'convert png to webp change format',
+    'image:webp-to-png': 'convert webp to png change format',
+    'image:rotate': 'turn spin orientation sideways upside down image photo',
+    'image:crop': 'cut trim remove edges image photo dimensions',
+    'image:avif-to-jpg': 'convert avif to jpeg jpg compatibility',
+    'image:image-converter': 'convert image photo format file type jpg png webp avif',
+    'image:batch-converter': 'multiple many images photos bulk convert batch format',
+    'pdf:merge': 'combine join put together multiple pdf documents files',
+    'pdf:images': 'pictures photos jpg png webp turn make create export pdf',
+    'pdf:combine': 'join merge mix images pictures photos and pdf documents',
+    'pdf:split': 'separate divide break pdf pages into files',
+    'pdf:rotate': 'turn orientation sideways upside down pages pdf',
+    'pdf:extract': 'save select pull out copy pages from pdf',
+    'pdf:compress': 'shrink reduce smaller optimize pdf file size',
+    'pdf:resize': 'change paper page dimensions size a4 letter pdf',
+    'pdf:to-text': 'extract copy get read text from pdf document',
+    'pdf:to-pdf': 'create make generate pdf from text words writing',
   };
   function normalizeSearch(value: string) {
     return value.toLocaleLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -273,7 +273,7 @@ export default function App() {
     return matched ? matched * 8 : 0;
   }
   const filtered = useMemo(
-    () => tools.map((tool) => ({ tool, score: searchScore(tool.name, tool.desc, searchAliases[tool.id] ?? '', query) }))
+    () => tools.map((tool) => ({ tool, score: searchScore(tool.name, tool.desc, searchAliases['image:' + tool.id] ?? '', query) }))
       .filter((item) => !query.trim() || item.score > 0)
       .sort((a, b) => b.score - a.score)
       .map((item) => item.tool),
