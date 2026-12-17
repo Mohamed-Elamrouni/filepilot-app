@@ -1,5 +1,9 @@
 name: Build, test, and deploy
 
+concurrency:
+  group: filepilot-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main]
