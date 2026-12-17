@@ -258,7 +258,7 @@ export default function App() {
     'pdf:to-pdf': 'create make generate pdf from text words writing',
   };
   function normalizeSearch(value: string) {
-    return value.toLocaleLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    return value.toLocaleLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   }
   function searchScore(name: string, desc: string, aliases: string, rawQuery: string) {
     const q = normalizeSearch(rawQuery);
