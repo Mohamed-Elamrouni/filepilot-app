@@ -233,8 +233,9 @@ export default function PdfAdvancedWorkspace({ tool, onBack }: Props) {
 
           {tool.id === 'to-pdf' && !output && <>
             <label className="fieldLabel" htmlFor="pdf-text-source">Your text</label>
-            <textarea id="pdf-text-source" className="pdfLongText" dir="auto" value={text} onChange={(event) => setText(event.target.value)} placeholder="Type or paste your text here. English and Arabic are supported." />
-            <p className="pdfHelp">Long text wraps onto new pages. Use a form-feed character for an intentional page break.</p>
+            <textarea id="pdf-text-source" className="pdfLongText" dir="ltr" value={text} onChange={(event) => setText(event.target.value)} placeholder="Type or paste English text here." aria-describedby="pdf-text-language-help" />
+            <p id="pdf-text-language-help" className="pdfHelp">English only. Arabic text is not supported and cannot be converted. Long text wraps onto new pages; use a form-feed character for an intentional page break.</p>
+            {/[\u0600-\u08ff\ufb50-\ufdff\ufe70-\ufeff]/u.test(text) && <p className="pdfErrors" role="alert">Arabic text detected. Remove the Arabic characters and use English only.</p>}
           </>}
 
           {pdfInputTool && !file && !extractedPages && !output && <>
@@ -306,7 +307,7 @@ export default function PdfAdvancedWorkspace({ tool, onBack }: Props) {
             <select id="text-pdf-page-size" className="format formatSelect" value={textPageSize} onChange={(event) => setTextPageSize(event.target.value as typeof textPageSize)} disabled={working}><option value="A4">A4</option><option value="Letter">Letter</option></select>
             <label className="fieldLabel" htmlFor="text-pdf-font-size">Text size</label>
             <select id="text-pdf-font-size" className="format formatSelect" value={fontSize} onChange={(event) => setFontSize(Number(event.target.value))} disabled={working}><option value={11}>Small · 11 pt</option><option value={12}>Regular · 12 pt</option><option value={14}>Large · 14 pt</option></select>
-            <p className="pdfHelp">Amiri, a freely licensed Arabic and Latin font, is embedded in the PDF. Arabic and English are laid out right to left or left to right by paragraph.</p>
+            <p className="pdfHelp">English text is embedded in the PDF with automatic line wrapping and page breaks.</p>
           </>}
 
           {tool.id === 'to-text' && <p className="pdfHelp">Text is read page by page. Page boundaries are kept in the preview and TXT download. Scanned pages need OCR, which this tool does not include.</p>}
@@ -315,7 +316,7 @@ export default function PdfAdvancedWorkspace({ tool, onBack }: Props) {
 
           {output || extractedPages
             ? <button type="button" className="primary process" onClick={output ? downloadOutput : downloadText}>{output ? 'Download PDF' : 'Download TXT'} <span aria-hidden="true">↓</span></button>
-            : <button type="button" className="primary process" disabled={working || (pdfInputTool ? !file : !text.trim())} onClick={() => void process()}>
+            : <button type="button" className="primary process" disabled={working || (pdfInputTool ? !file : !text.trim() || /[\u0600-\u08ff\ufb50-\ufdff\ufe70-\ufeff]/u.test(text))} onClick={() => void process()}>
               {working ? 'Working…' : tool.id === 'compress' ? 'Compress PDF' : tool.id === 'resize' ? 'Resize PDF' : tool.id === 'to-text' ? 'Extract text' : 'Create PDF'} <span aria-hidden="true">→</span>
             </button>}
 
