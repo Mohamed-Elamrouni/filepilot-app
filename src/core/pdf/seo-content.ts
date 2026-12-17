@@ -71,7 +71,7 @@ export const pdfSeoContent: Record<string, PdfSeoInfo> = {
   },
   compress: {
     title: 'Compress PDF Online & Reduce PDF File Size',
-    description: 'Compress PDF files online and try to reduce PDF size with free browser-based optimization. Compare the original and output; file-size reductions depend on the PDF.',
+    description: 'Try to reduce PDF file size with free browser-based optimization. Compare original and output sizes; results depend on each PDF.',
     intro: 'Make a PDF easier to share or store by trying FilePilot PDF compression. Choose a compression level, process the document, and compare the actual output size with the original. Compression results depend on the contents of each PDF, so a smaller file is not guaranteed.',
     steps: ['Choose a PDF file up to the supported size limit.', 'Select a compression level.', 'Start compression and wait for the result.', 'Compare the original and output sizes, then download the result if it meets your needs.'],
     faqs: [
@@ -105,11 +105,11 @@ export const pdfSeoContent: Record<string, PdfSeoInfo> = {
   'to-pdf': {
     title: 'Text to PDF Converter Online',
     description: 'Convert typed or pasted text to PDF online for free. Choose A4 or Letter page size, set the font size and download your document in your browser.',
-    intro: 'Create a simple PDF document from text you type or paste. FilePilot automatically flows longer text across pages and supports English and Arabic text with its bundled font.',
+    intro: 'Create a simple PDF document from English text you type or paste. FilePilot automatically flows longer text across pages.',
     steps: ['Type or paste your text into the editor.', 'Choose A4 or Letter page size.', 'Set the font size for your document.', 'Create and download your PDF.'],
     faqs: [
       { question: 'Can I create a PDF from copied text?', answer: 'Yes. Paste text into the editor, choose page settings, and generate a PDF.' },
-      { question: 'Does Text to PDF support Arabic?', answer: 'Yes. The bundled font supports Arabic and English text. Some less common characters outside the font may not be supported.' },
+      { question: 'Which languages are supported?', answer: 'Text to PDF currently supports English only. Arabic text is not supported.' },
       { question: 'Can long text continue onto new pages?', answer: 'Yes. Long text automatically flows onto additional pages.' }
     ]
   }
