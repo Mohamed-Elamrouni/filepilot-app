@@ -235,3 +235,16 @@ footer{font-size:12px}
 
 .brandMark svg{display:block;width:20px;height:20px;flex:none}
 footer .brandMark svg{width:16px;height:16px}
+
+
+/* Functional homepage tool search controls */
+.search{display:flex;align-items:center;gap:10px}
+.search input[type="search"]{flex:1;min-width:0}
+.search input[type="search"]::-webkit-search-cancel-button{display:none}
+.searchClear,.searchSubmit{flex:none;border:1px solid #49445b;border-radius:8px;background:#252331;color:#e9e5f5;min-height:38px;padding:7px 12px;font:600 12px 'DM Sans',sans-serif;cursor:pointer}
+.searchClear{font-size:20px;line-height:1;padding:5px 10px}
+.searchClear[hidden]{display:none}
+.searchSubmit{background:#7464b6;border-color:#8f80d2}
+.searchClear:hover,.searchSubmit:hover{filter:brightness(1.15)}
+.searchNoResults{margin:20px auto;padding:16px 18px;max-width:640px;border:1px solid #494158;border-radius:10px;background:#1c1a25;color:#c8c2dc;text-align:center;font-size:14px}
+@media(max-width:520px){.search{gap:6px}.searchSubmit{padding:7px 9px}.search kbd{display:none}}
