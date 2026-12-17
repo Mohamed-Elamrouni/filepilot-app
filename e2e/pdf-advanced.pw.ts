@@ -1,5 +1,4 @@
 import { expect, test, type Download, type Page } from '@playwright/test';
-import { writeFile } from 'node:fs/promises';
 import { PDFDocument, StandardFonts } from 'pdf-lib';
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 
@@ -230,41 +229,17 @@ test('Text to PDF paginates long English text and keeps Unicode extractable', as
   expect(result.pages.join(' ')).toContain('café');
 });
 
-test('Text to PDF embeds and visually renders mixed Arabic and English glyphs in browser canvas', async ({ page }) => {
+test('Text to PDF clearly rejects Arabic input while English remains supported', async ({ page }) => {
   await open(page, 'to-pdf');
-  await page.getByRole('textbox', { name: 'Your text' }).fill('مرحبا بالعالم — FilePilot 123\nهذا اختبار عربي واتجاه القراءة صحيح.');
-  await page.getByRole('button', { name: 'Create PDF' }).click();
-  await expect(page.getByText(/Valid PDF/)).toBeVisible({ timeout: 30_000 });
-  const { bytes } = await getDownload(page, () => page.getByRole('button', { name: 'Download PDF' }).click());
-  const encoded = bytes.toString('base64');
-  const visual = await page.evaluate(async (base64) => {
-    const pdfjs = await import('/node_modules/pdfjs-dist/build/pdf.mjs');
-    pdfjs.GlobalWorkerOptions.workerSrc = '/node_modules/pdfjs-dist/build/pdf.worker.mjs';
-    const binary = atob(base64);
-    const data = Uint8Array.from(binary, (char) => char.charCodeAt(0));
-    const pdfDocument = await pdfjs.getDocument({ data, isEvalSupported: false }).promise;
-    const pdfPage = await pdfDocument.getPage(1);
-    const viewport = pdfPage.getViewport({ scale: 3 });
-    const canvas = document.createElement('canvas');
-    canvas.width = viewport.width;
-    canvas.height = viewport.height;
-    const context = canvas.getContext('2d', { willReadFrequently: true })!;
-    await pdfPage.render({ canvasContext: context, viewport }).promise;
-    const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
-    let left = canvas.width, right = -1, ink = 0;
-    for (let y = 0; y < canvas.height; y += 1) for (let x = 0; x < canvas.width; x += 1) {
-      const offset = (y * canvas.width + x) * 4;
-      if (pixels[offset] < 180 && pixels[offset + 1] < 180 && pixels[offset + 2] < 180) { left = Math.min(left, x); right = Math.max(right, x); ink += 1; }
-    }
-    await pdfDocument.destroy();
-    return { ink, left, right, width: canvas.width, image: canvas.toDataURL('image/png') };
-  }, encoded);
-  expect(visual.ink).toBeGreaterThan(200);
-  expect(visual.left).toBeGreaterThan(visual.width * 0.2);
-  expect(visual.right).toBeGreaterThan(visual.width * 0.55);
-  await writeFile(test.info().outputPath('arabic-render.png'), Buffer.from(visual.image.split(',')[1], 'base64'));
+  const textBox = page.getByRole('textbox', { name: 'Your text' });
+  const createButton = page.getByRole('button', { name: 'Create PDF' });
+  await textBox.fill('مرحبا بالعالم — FilePilot 123');
+  await expect(page.getByRole('alert')).toContainText('Arabic text detected');
+  await expect(createButton).toBeDisabled();
+  await textBox.fill('Hello FilePilot 123');
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await expect(createButton).toBeEnabled();
 });
-
 test('new PDF tool route returns to the PDF section and remains usable at a narrow viewport', async ({ page, isMobile }) => {
   await open(page, 'compress');
   if (isMobile) expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
