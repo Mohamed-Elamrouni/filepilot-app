@@ -254,16 +254,16 @@ test('image selection enforces a 100 MB combined size limit', async ({ page }) =
   const fixture = await makeFixture(page);
   await page.locator('input[type=file]').evaluate((input: HTMLInputElement, bytes: number[]) => {
     const transfer = new DataTransfer();
-    for (const name of ['first.png', 'second.png']) {
+    for (const [name, size] of [['first.png', 40], ['second.png', 40], ['third.png', 30]] as const) {
       const file = new File([Uint8Array.from(bytes)], name, { type: 'image/png' });
-      Object.defineProperty(file, 'size', { value: 60 * 1024 * 1024 });
+      Object.defineProperty(file, 'size', { value: size * 1024 * 1024 });
       transfer.items.add(file);
     }
     input.files = transfer.files;
     input.dispatchEvent(new Event('change', { bubbles: true }));
   }, Array.from(fixture.buffer));
-  await expect(page.locator('.fileList .fileRow')).toHaveCount(1);
-  await expect(page.locator('.error')).toContainText('second.png');
+  await expect(page.locator('.fileList .fileRow')).toHaveCount(2);
+  await expect(page.locator('.error')).toContainText('third.png');
   await expect(page.locator('.error')).toContainText('combined image selection must be 100 MB or smaller');
 });
 
