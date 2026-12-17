@@ -232,14 +232,75 @@ export default function App() {
     return () => window.removeEventListener('popstate', syncRoutes);
   }, []);
 
+  const searchAliases: Record<string, string> = {
+    compress: 'shrink reduce smaller reduce file size optimize image photo',
+    resize: 'change dimensions resolution make bigger smaller width height pixels',
+    'jpg-to-png': 'convert jpeg jpg to png change format',
+    'png-to-jpg': 'convert png to jpeg jpg change format',
+    'webp-to-jpg': 'convert webp to jpeg jpg change format',
+    'jpg-to-webp': 'convert jpeg jpg to webp change format',
+    'png-to-webp': 'convert png to webp change format',
+    'webp-to-png': 'convert webp to png change format',
+    rotate: 'turn spin orientation sideways upside down image photo',
+    crop: 'cut trim remove edges image photo dimensions',
+    'avif-to-jpg': 'convert avif to jpeg jpg compatibility',
+    'image-converter': 'convert image photo format file type jpg png webp avif',
+    'batch-converter': 'multiple many images photos bulk convert batch format',
+    merge: 'combine join put together multiple pdf documents files',
+    images: 'pictures photos jpg png webp turn make create export pdf',
+    combine: 'join merge mix images pictures photos and pdf documents',
+    split: 'separate divide break pdf pages into files',
+    rotate: 'turn orientation sideways upside down pages pdf',
+    extract: 'save select pull out copy pages from pdf',
+    compress: 'shrink reduce smaller optimize pdf file size',
+    resize: 'change paper page dimensions size a4 letter pdf',
+    'to-text': 'extract copy get read text from pdf document',
+    'to-pdf': 'create make generate pdf from text words writing',
+  };
+  function normalizeSearch(value: string) {
+    return value.toLocaleLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+  function searchScore(name: string, desc: string, aliases: string, rawQuery: string) {
+    const q = normalizeSearch(rawQuery);
+    if (!q) return 0;
+    const haystack = normalizeSearch(name + ' ' + desc + ' ' + aliases);
+    if (haystack === q) return 100;
+    if (normalizeSearch(name).startsWith(q)) return 90;
+    if (haystack.includes(q)) return 80;
+    const words = q.split(' ').filter(Boolean);
+    const matched = words.filter((word) => haystack.includes(word)).length;
+    if (matched === words.length) return 60 + matched;
+    return matched ? matched * 8 : 0;
+  }
   const filtered = useMemo(
-    () => tools.filter((tool) => `${tool.name} ${tool.desc}`.toLowerCase().includes(query.toLowerCase())),
+    () => tools.map((tool) => ({ tool, score: searchScore(tool.name, tool.desc, searchAliases[tool.id] ?? '', query) }))
+      .filter((item) => !query.trim() || item.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .map((item) => item.tool),
     [query],
   );
   const filteredPdf = useMemo(
-    () => pdfTools.filter((tool) => `${tool.name} ${tool.desc}`.toLowerCase().includes(query.toLowerCase())),
+    () => pdfTools.map((tool) => ({ tool, score: searchScore(tool.name, tool.desc, searchAliases[tool.id] ?? '', query) }))
+      .filter((item) => !query.trim() || item.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .map((item) => item.tool),
     [query],
   );
+
+  function submitToolSearch(event?: React.FormEvent<HTMLFormElement>) {
+    event?.preventDefault();
+    const firstImage = filtered[0];
+    const firstPdf = filteredPdf[0];
+    if (!query.trim()) {
+      document.getElementById('tools')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (!firstImage && !firstPdf) return;
+    const imageScore = firstImage ? searchScore(firstImage.name, firstImage.desc, searchAliases[firstImage.id] ?? '', query) : -1;
+    const pdfScore = firstPdf ? searchScore(firstPdf.name, firstPdf.desc, searchAliases[firstPdf.id] ?? '', query) : -1;
+    if (pdfScore > imageScore) choosePdf(firstPdf!);
+    else choose(firstImage!);
+  }
 
   function choose(tool: Tool) {
     results.forEach((result) => URL.revokeObjectURL(result.url));
@@ -580,8 +641,8 @@ export default function App() {
           </div>
         ) : (
           <>
-            <section className="hero"><div className="heroGlow" /><div className="heroBadge"><i aria-hidden="true" /> YOUR FILES, HANDLED.</div><h1>File tools that<br />just <span>work.</span></h1><p>Everything you need to work with files. Fast, free, and private by design.</p><div className="search"><span aria-hidden="true">⌕</span><input aria-label="Search tools" placeholder="What would you like to do?" value={query} onChange={(event) => setQuery(event.target.value)} /><kbd aria-hidden="true">⌘ K</kbd></div><div className="heroTrust"><span>✳ Files stay on your device</span><span>◷ No signup required</span><span>♧ Always free</span></div><div className="heroOrbit" aria-hidden="true"><div className="orbit o1" /><div className="orbit o2" /><div className="orbitCore">F</div><div className="floatIcon fi1">▧</div><div className="floatIcon fi2">⇄</div><div className="floatIcon fi3">◉</div><div className="floatIcon fi4">⌁</div></div></section>
-            <section className="toolsSection" id="tools"><div className="sectionIntro"><div><span className="eyebrow">THE TOOLKIT</span><h2>Everything in its<br /><span>right place.</span></h2></div><p>Simple, focused tools to take the busywork out of your day. More time for the work that matters.</p></div><div className="category"><div className="categoryTitle"><span className="categoryGlyph" aria-hidden="true">▧</span><div><h3>Image tools</h3><p>Make every pixel count.</p></div><span className="count">{filtered.length} TOOLS</span></div><div className="toolGrid">{filtered.map((tool, index) => <button className="toolCard" key={tool.name} onClick={() => choose(tool)} style={{ animationDelay: `${index * 35}ms` }}><div className="cardTop"><span className="cardIcon" aria-hidden="true">{tool.icon}</span><span className="arrow" aria-hidden="true">↗</span></div><h4>{tool.name}</h4><p>{tool.desc}</p><div className="cardBottom"><span>{tool.tag}</span><span aria-hidden="true">↗</span></div></button>)}</div><nav className="pdfIndexLinks" aria-label="All image tools">{tools.map((tool) => <a key={tool.id} href={`/image/${tool.id}/`}>{tool.name}</a>)}</nav></div><div className="category"><div className="categoryTitle"><span className="categoryGlyph pdf" aria-hidden="true">▤</span><div><h3>PDF tools</h3><p>Documents, in good order.</p></div><span className="count">{filteredPdf.length} TOOLS</span></div><div className="toolGrid">{filteredPdf.map((tool, index) => <button className="toolCard" key={tool.id} onClick={() => choosePdf(tool)} style={{ animationDelay: `${index * 35}ms` }}><div className="cardTop"><span className="cardIcon" aria-hidden="true">{tool.icon}</span><span className="arrow" aria-hidden="true">↗</span></div><h4>{tool.name}</h4><p>{tool.desc}</p><div className="cardBottom"><span>{tool.tag}</span><span aria-hidden="true">↗</span></div></button>)}<nav className="pdfIndexLinks" aria-label="All PDF tools">{pdfTools.map((tool) => <a key={tool.id} href={`/pdf/${tool.id}/`}>{tool.name}</a>)}</nav></div></div><div className="otherCategory"><div className="categoryTitle"><span className="categoryGlyph doc" aria-hidden="true">≡</span><div><h3>Document tools</h3><p>From one format to another.</p></div><span className="soon">IN DEVELOPMENT</span></div><p className="devNote">Document conversion is being built and verified before release. The current version does not claim to support document operations.</p></div></section>
+            <section className="hero"><div className="heroGlow" /><div className="heroBadge"><i aria-hidden="true" /> YOUR FILES, HANDLED.</div><h1>File tools that<br />just <span>work.</span></h1><p>Everything you need to work with files. Fast, free, and private by design.</p><form className="search" role="search" onSubmit={submitToolSearch}><span aria-hidden="true">⌕</span><input type="search" aria-label="Search tools by task or file type" placeholder="What would you like to do?" value={query} onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => { if (event.key === 'Escape') setQuery(''); }} /><button className="searchClear" type="button" aria-label="Clear search" onClick={() => setQuery('')} hidden={!query}>×</button><button className="searchSubmit" type="submit" aria-label="Find a tool">Search</button><kbd aria-hidden="true">↵</kbd></form><div className="heroTrust"><span>✳ Files stay on your device</span><span>◷ No signup required</span><span>♧ Always free</span></div><div className="heroOrbit" aria-hidden="true"><div className="orbit o1" /><div className="orbit o2" /><div className="orbitCore">F</div><div className="floatIcon fi1">▧</div><div className="floatIcon fi2">⇄</div><div className="floatIcon fi3">◉</div><div className="floatIcon fi4">⌁</div></div></section>
+            <section className="toolsSection" id="tools">{query.trim() && filtered.length === 0 && filteredPdf.length === 0 && <p className="searchNoResults" role="status">No matching tools found. Try words like “compress”, “combine”, “convert”, or “resize”.</p>}<div className="sectionIntro"><div><span className="eyebrow">THE TOOLKIT</span><h2>Everything in its<br /><span>right place.</span></h2></div><p>Simple, focused tools to take the busywork out of your day. More time for the work that matters.</p></div><div className="category"><div className="categoryTitle"><span className="categoryGlyph" aria-hidden="true">▧</span><div><h3>Image tools</h3><p>Make every pixel count.</p></div><span className="count">{filtered.length} TOOLS</span></div><div className="toolGrid">{filtered.map((tool, index) => <button className="toolCard" key={tool.name} onClick={() => choose(tool)} style={{ animationDelay: `${index * 35}ms` }}><div className="cardTop"><span className="cardIcon" aria-hidden="true">{tool.icon}</span><span className="arrow" aria-hidden="true">↗</span></div><h4>{tool.name}</h4><p>{tool.desc}</p><div className="cardBottom"><span>{tool.tag}</span><span aria-hidden="true">↗</span></div></button>)}</div><nav className="pdfIndexLinks" aria-label="All image tools">{tools.map((tool) => <a key={tool.id} href={`/image/${tool.id}/`}>{tool.name}</a>)}</nav></div><div className="category"><div className="categoryTitle"><span className="categoryGlyph pdf" aria-hidden="true">▤</span><div><h3>PDF tools</h3><p>Documents, in good order.</p></div><span className="count">{filteredPdf.length} TOOLS</span></div><div className="toolGrid">{filteredPdf.map((tool, index) => <button className="toolCard" key={tool.id} onClick={() => choosePdf(tool)} style={{ animationDelay: `${index * 35}ms` }}><div className="cardTop"><span className="cardIcon" aria-hidden="true">{tool.icon}</span><span className="arrow" aria-hidden="true">↗</span></div><h4>{tool.name}</h4><p>{tool.desc}</p><div className="cardBottom"><span>{tool.tag}</span><span aria-hidden="true">↗</span></div></button>)}<nav className="pdfIndexLinks" aria-label="All PDF tools">{pdfTools.map((tool) => <a key={tool.id} href={`/pdf/${tool.id}/`}>{tool.name}</a>)}</nav></div></div><div className="otherCategory"><div className="categoryTitle"><span className="categoryGlyph doc" aria-hidden="true">≡</span><div><h3>Document tools</h3><p>From one format to another.</p></div><span className="soon">IN DEVELOPMENT</span></div><p className="devNote">Document conversion is being built and verified before release. The current version does not claim to support document operations.</p></div></section>
             <section className="category guidesCategory" aria-labelledby="guides-heading">
               <div className="sectionIntro"><div><span className="eyebrow">FILEPILOT GUIDES</span><h2 id="guides-heading">Make better file decisions.</h2></div><p>Short, practical explanations for image formats, PDF optimization and text extraction.</p></div>
               <nav className="pdfIndexLinks" aria-label="File help guides">{seoGuides.map((guide) => <a key={guide.slug} href={'/guides/' + guide.slug + '/'}>{guide.title}</a>)}</nav>
