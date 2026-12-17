@@ -217,6 +217,28 @@ for (const [tool, inputType, outputType, outputName] of conversions) {
   });
 }
 
+test('image selection accepts the 50 MB boundary and rejects files above it', async ({ page }) => {
+  await openTool(page, 'Compress image');
+  const fixture = await makeFixture(page);
+  const setSizedImage = async (size: number, name: string) => page.locator('input[type=file]').evaluate((input: HTMLInputElement, payload: { bytes: number[]; size: number; name: string }) => {
+    const file = new File([Uint8Array.from(payload.bytes)], payload.name, { type: 'image/png' });
+    Object.defineProperty(file, 'size', { value: payload.size });
+    const transfer = new DataTransfer();
+    transfer.items.add(file);
+    input.files = transfer.files;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  }, { bytes: Array.from(fixture.buffer), size, name });
+  await setSizedImage(50 * 1024 * 1024, 'at-limit.png');
+  await expect(page.locator('.fileList .fileRow')).toHaveCount(1);
+  await expect(page.getByRole('button', { name: 'Process images' })).toBeEnabled();
+  await page.reload();
+  await openTool(page, 'Compress image');
+  await setSizedImage(50 * 1024 * 1024 + 1, 'over-limit.png');
+  await expect(page.locator('.error')).toContainText('over-limit.png');
+  await expect(page.locator('.error')).toContainText('50 MB or smaller');
+  await expect(page.locator('.fileList .fileRow')).toHaveCount(0);
+}); 
+
 test('image selection enforces the 30-file batch limit and reports extra files', async ({ page }) => {
   await openTool(page, 'Compress image');
   const fixture = await makeFixture(page);
