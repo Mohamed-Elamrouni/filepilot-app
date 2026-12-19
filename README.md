@@ -35,7 +35,7 @@ The generated static site in `dist/` can be deployed to Cloudflare Pages or anot
 - PDF to Text extracts selectable text page by page and preserves page boundaries in its preview and TXT download. It does not include OCR, so scanned image pages need an OCR tool.
 - Text to PDF wraps and paginates text locally. It embeds Amiri (Arabic/Latin, SIL Open Font License 1.1) and applies Arabic shaping and bidirectional ordering. Characters outside the bundled font are rejected with a clear message. Output is intended for readable text documents, not complex typesetting.
 - PDF inputs for single-file tools are limited to 50 MB to reduce browser memory pressure. Large PDFs and long text can still exceed available device memory. PDF-to-Word and Word-to-PDF are not included.
-- There are no ads, accounts, analytics, or file storage.
+- The current tools do not require user accounts or payments. Google Analytics 4 is used for aggregate website usage measurement. Advertising is not currently enabled; if advertising services are introduced, the public Privacy Policy will describe the relevant third-party technologies.
 
 ## Architecture
 
@@ -49,6 +49,9 @@ The generated static site in `dist/` can be deployed to Cloudflare Pages or anot
 The tool catalog can grow by adding a module for format-specific processing logic, registering the tool, and reusing upload/result workflows. PDF tools are loaded on demand so their libraries do not block the initial image-tool page load.
 
 ## Privacy and security
+
+- Source files are processed locally in the browser and are not uploaded to FilePilot servers for the normal tool workflow. Hosting and network providers may still process technical request data needed to deliver and secure the website.
+- Google Analytics 4 is configured in the website shell. See the public Privacy Policy for a summary of analytics and any future advertising technologies.
 
 The advanced PDF workflows use `src/core/pdf/advanced.operations.ts` and `src/core/pdf/advanced.worker.ts` for compression, resizing, and text-to-PDF work. `src/core/pdf/text-layout.ts` applies Arabic shaping and bidirectional ordering. The Amiri font and its SIL Open Font License are in `public/fonts/`.
 
