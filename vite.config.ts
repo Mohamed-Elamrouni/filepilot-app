@@ -7,7 +7,7 @@ import { pdfSeoContent } from './src/core/pdf/seo-content.ts';
 import { imageSeoContent } from './src/core/image/seo-content.ts';
 import { seoGuides } from './src/core/seo-guides.ts';
 
-const siteUrl = 'https://filepilot-app.filepilot.workers.dev';
+const siteUrl = 'https://filepilot.com.ly';
 
 const legalPages = [
   {
