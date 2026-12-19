@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://filepilot-app.filepilot.workers.dev/sitemap.xml
+Sitemap: https://filepilot.com.ly/sitemap.xml
