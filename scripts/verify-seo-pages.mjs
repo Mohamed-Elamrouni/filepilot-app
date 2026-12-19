@@ -16,7 +16,7 @@ if (!homepage.includes('<h1>Free PDF and Image Tools Online</h1>')) throw new Er
 if (!homepage.includes('href="/pdf/merge/"') || !homepage.includes('href="/image/compress/"')) throw new Error('Homepage tool links are missing.');
 if (!robots.includes('/sitemap.xml')) throw new Error('robots.txt does not reference the sitemap.');
 for (const path of ['/', '/pdf/to-pdf/', '/pdf/compress/', '/image/compress/', '/image/batch-converter/']) {
-  const marker = '<loc>https://filepilot-app.filepilot.workers.dev' + path + '</loc>';
+  const marker = '<loc>https://filepilot.com.ly' + path + '</loc>';
   const locationIndex = sitemap.indexOf(marker);
   if (locationIndex < 0) throw new Error(path + ': refreshed URL is missing from sitemap.');
   const urlBlock = sitemap.slice(sitemap.lastIndexOf('<url>', locationIndex), sitemap.indexOf('</url>', locationIndex));
@@ -26,7 +26,7 @@ for (const slug of ['about', 'privacy', 'terms']) {
   const file = join(output, slug, 'index.html');
   await stat(file);
   const html = await readFile(file, 'utf8');
-  const canonical = 'https://filepilot-app.filepilot.workers.dev/' + slug + '/';
+  const canonical = 'https://filepilot.com.ly/' + slug + '/';
   if (!html.includes('rel="canonical" href="' + canonical + '"')) throw new Error(slug + ': canonical URL is missing or incorrect.');
   if (/<script type="module"|rel="modulepreload"/i.test(html)) throw new Error(slug + ': informational page should not load the application bundle.');
   if (!sitemap.includes('<loc>' + canonical + '</loc>')) throw new Error(slug + ': URL is missing from sitemap.');
@@ -36,7 +36,7 @@ for (const slug of guideSlugs) {
   const file = join(output, 'guides', slug, 'index.html');
   await stat(file);
   const html = await readFile(file, 'utf8');
-  const canonical = 'https://filepilot-app.filepilot.workers.dev/guides/' + slug + '/';
+  const canonical = 'https://filepilot.com.ly/guides/' + slug + '/';
   if (!html.includes('<h1>') || !html.includes('Frequently asked questions')) throw new Error('guides/' + slug + ': guide content is missing.');
   if (!html.includes('rel="canonical" href="' + canonical + '"')) throw new Error('guides/' + slug + ': canonical URL is missing or incorrect.');
   if (/<script type="module"|rel="modulepreload"/i.test(html)) throw new Error('guides/' + slug + ': informational guide should not load the application bundle.');
@@ -48,7 +48,7 @@ for (const [kind, slugs] of [['pdf', pdfSlugs], ['image', imageSlugs]]) {
     const file = join(output, kind, slug, 'index.html');
     await stat(file);
     const html = await readFile(file, 'utf8');
-    const canonical = 'https://filepilot-app.filepilot.workers.dev/' + kind + '/' + slug + '/';
+    const canonical = 'https://filepilot.com.ly/' + kind + '/' + slug + '/';
     if (!html.includes('<h1>')) throw new Error(kind + '/' + slug + ': pre-rendered H1 is missing.');
     if (!html.includes('rel="canonical" href="' + canonical + '"')) throw new Error(kind + '/' + slug + ': canonical URL is missing or incorrect.');
     if (!html.includes('application/ld+json')) throw new Error(kind + '/' + slug + ': structured data is missing.');
