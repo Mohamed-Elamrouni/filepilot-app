@@ -98,7 +98,7 @@ function pdfSeoStaticPages(): Plugin {
         '<section><h2>File help guides</h2><p>Read practical explanations before converting or changing a file. The guides cover format compatibility, transparency, PDF size reduction, image-to-PDF workflows and extracting text from PDFs.</p><nav class="pdfIndexLinks" aria-label="File help guides">' + guideHomeLinks + '</nav></section>' +
         '<section><h2>Private processing in your browser</h2><p>FilePilot processes selected PDF and image files locally in your browser; source files are not uploaded to FilePilot for processing. Your browser must support the selected format and have enough available memory. The current PDF file limit is 50 MB, and some operations may not make a file smaller or preserve every document feature. Always review the downloaded result and keep your original when it matters.</p></section>' +
         '<p class="seoPrivacy">Free browser-based file tools with no account required. See the <a href="/about/">About FilePilot</a>, <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms of Use</a> pages for more information.</p>' + legalNav + '</main>';
-      let homepage = template.replace('<div id="root"></div>', '<div id="root">' + homepageBody + '</div>');
+      let homepage = template.replace('<div id="root"></div>', '<div id="root"><div id="app"></div>' + homepageBody + '</div>');
       const homeSchema = {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
