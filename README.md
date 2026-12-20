@@ -35,7 +35,7 @@ The generated static site in `dist/` can be deployed to Cloudflare Pages or anot
 - PDF to Text extracts selectable text page by page and preserves page boundaries in its preview and TXT download. It does not include OCR, so scanned image pages need an OCR tool.
 - Text to PDF wraps and paginates text locally. It embeds Amiri (Arabic/Latin, SIL Open Font License 1.1) and applies Arabic shaping and bidirectional ordering. Characters outside the bundled font are rejected with a clear message. Output is intended for readable text documents, not complex typesetting.
 - PDF inputs for single-file tools are limited to 50 MB to reduce browser memory pressure. Large PDFs and long text can still exceed available device memory. PDF-to-Word and Word-to-PDF are not included.
-- The current tools do not require user accounts or payments. Google Analytics 4 is used for aggregate website usage measurement. Advertising is not currently enabled; if advertising services are introduced, the public Privacy Policy will describe the relevant third-party technologies.
+- The current tools do not require user accounts or payments. Google Analytics 4 is used for aggregate website usage measurement. The site has been submitted to Google AdSense for review; ads are not considered active until Google approves the site and advertising is enabled. The public Privacy Policy describes the third-party data practices that may apply when ads are displayed.
 
 ## Architecture
 
