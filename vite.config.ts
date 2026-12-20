@@ -33,7 +33,7 @@ const legalPages = [
       '<h2>Accounts and payments</h2><p>The current FilePilot tools do not require an account or payment information to use. Do not include confidential or sensitive information in public issue reports or other public communications.</p>' +
       '<h2>Children</h2><p>FilePilot is a general-purpose file utility website and is not designed to knowingly collect personal information from children.</p>' +
       '<h2>Policy updates</h2><p>This policy may be updated when features, analytics or advertising services change. The latest version will always be published on this page, with its revision date shown below.</p>' +
-      '<p><strong>Last updated:</strong> December 19, 2026.</p>'
+      '<p><strong>Last updated:</strong> December 20, 2026.</p>'
   },
   {
     slug: 'terms',
