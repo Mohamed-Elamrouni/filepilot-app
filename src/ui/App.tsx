@@ -198,7 +198,7 @@ export default function App() {
       canonical.rel = 'canonical';
       document.head.appendChild(canonical);
     }
-    canonical.href = 'https://filepilot-app.filepilot.workers.dev' + (selectedPdf ? '/pdf/' + selectedPdf.id + '/' : selected ? '/image/' + selected.id + '/' : '/');
+    canonical.href = 'https://filepilot.com.ly' + (selectedPdf ? '/pdf/' + selectedPdf.id + '/' : selected ? '/image/' + selected.id + '/' : '/');
     document.getElementById('filepilot-seo-schema')?.remove();
     const schema = document.createElement('script');
     schema.id = 'filepilot-seo-schema';
@@ -216,7 +216,7 @@ export default function App() {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: 'FilePilot',
-      url: 'https://filepilot-app.filepilot.workers.dev/',
+      url: 'https://filepilot.com.ly/',
       description: pageDescription
     });
     document.head.appendChild(schema);
