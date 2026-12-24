@@ -42,9 +42,16 @@
     })();
   </script>
 
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8470084699790249"
-       crossorigin="anonymous"></script>
+  <!-- Google AdSense: load ads on the canonical production domain only. -->
+  <script>
+    if (window.location.hostname === "filepilot.com.ly") {
+      var adsenseScript = document.createElement("script");
+      adsenseScript.async = true;
+      adsenseScript.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8470084699790249";
+      adsenseScript.crossOrigin = "anonymous";
+      document.head.appendChild(adsenseScript);
+    }
+  </script>
 
 </head>
 <body>
