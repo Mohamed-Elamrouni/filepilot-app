@@ -7,7 +7,7 @@ test('direct PDF tool URL opens the real tool and its SEO content', async ({ pag
   await expect(page).toHaveTitle('Compress PDF Online & Reduce PDF File Size | FilePilot');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
-    'https://filepilot-app.filepilot.workers.dev/pdf/compress/',
+    'https://filepilot.com.ly/pdf/compress/',
   );
 });
 
@@ -18,7 +18,7 @@ test('direct image tool URL opens the real tool and its SEO content', async ({ p
   await expect(page).toHaveTitle('Image Compressor: Compress Images Online Free | FilePilot');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
-    'https://filepilot-app.filepilot.workers.dev/image/compress/',
+    'https://filepilot.com.ly/image/compress/',
   );
 });
 
