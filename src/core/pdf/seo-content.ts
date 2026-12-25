@@ -93,13 +93,15 @@ export const pdfSeoContent: Record<string, PdfSeoInfo> = {
   },
   'to-text': {
     title: 'PDF to Text Converter: Extract Text Online',
-    description: 'Convert PDF to text online by extracting selectable text from document pages. Copy or download the result as a TXT file with this free browser-based converter.',
-    intro: 'Turn text-based PDF documents into reusable text. FilePilot reads selectable text from PDF pages and lets you copy or download the extracted result. Scanned image-only pages require OCR, which this tool does not currently provide.',
-    steps: ['Select a text-based PDF document.', 'Start text extraction.', 'Review the extracted text page by page.', 'Copy the text or download it as a TXT file.'],
+    description: 'Extract selectable text from PDF files online. Review text page by page, then copy it or download a TXT file privately in your browser.',
+    intro: 'Extract reusable text from a text-based PDF without retyping the document. FilePilot reads selectable text page by page, keeps page boundaries in the preview and TXT download, and lets you copy the result. Scanned image-only pages need OCR and are not converted by this tool.',
+    steps: ['Choose a PDF that contains selectable text. The current PDF file limit is 50 MB.', 'Start extraction and let your browser read the document pages.', 'Review the extracted text page by page and check the reading order.', 'Copy the text or download the result as a plain TXT file.'],
     faqs: [
-      { question: 'Can this tool read scanned PDFs?', answer: 'No. The current PDF to Text tool extracts selectable text and does not include optical character recognition (OCR) for scanned image-only pages.' },
-      { question: 'Can I download the extracted text?', answer: 'Yes. You can copy the extracted text or download it as a plain text file.' },
-      { question: 'Are my PDF files sent to a server?', answer: 'No. Text extraction takes place locally in your browser.' }
+      { question: 'How do I convert a PDF to text?', answer: 'Open the PDF to Text tool, select your PDF, start extraction, review the page-by-page result, then copy the text or download a TXT file.' },
+      { question: 'Can this tool read scanned PDFs or pictures of text?', answer: 'No. It extracts text that is already selectable in the PDF. A scanned page that contains only an image needs optical character recognition (OCR) before its words can be extracted.' },
+      { question: 'Does the TXT file keep the original PDF layout?', answer: 'No. The output is plain text, not a copy of the page design. Page boundaries are retained, but columns, tables, fonts, spacing and complex layouts may not appear exactly as they do in the PDF.' },
+      { question: 'Can I extract text from a multi-page PDF?', answer: 'Yes. FilePilot extracts selectable text from the document page by page and keeps page boundaries in the preview and TXT download.' },
+      { question: 'Are my PDF files uploaded to a server?', answer: 'No. Text extraction takes place locally in your browser. FilePilot does not upload or store the source PDF during the normal tool workflow.' }
     ]
   },
   'to-pdf': {
