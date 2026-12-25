@@ -47,13 +47,16 @@ export const imageSeoContent: Record<string, ImageSeoInfo> = {
   'png-to-jpg': {
     name: 'PNG to JPG',
     title: 'PNG to JPG Converter Online',
-    description: 'Convert PNG to JPG online for free. This PNG to JPG converter creates JPEG images and fills transparent areas with a white background.',
-    intro: 'Create JPEG versions of PNG images for websites, forms and services that require JPG files. Transparent areas are filled with a white background in the resulting JPEG.',
-    steps: ['Choose one or more PNG images.', 'Start PNG to JPG conversion.', 'Wait for the conversion to finish.', 'Download the JPG files.'],
+    description: 'Convert PNG images to JPG online for free. Choose a JPEG quality setting, review the result and download JPG files in your browser.',
+    intro: 'Convert PNG pictures to JPEG when a website, form or app requires a JPG file. FilePilot accepts PNG images, lets you choose the JPEG quality, and processes the conversion locally. Because JPG does not support transparency, transparent pixels are filled with white.',
+    steps: ['Choose one or more PNG images from your device. The image tools support files up to 50 MB each.', 'Set the JPEG quality to balance file size and visible detail.', 'Convert the PNG images in your browser.', 'Check the output size and appearance, then download the JPG files.'],
     faqs: [
-      { question: 'What happens to transparent PNG areas?', answer: 'JPG does not support transparency, so transparent areas are filled with a white background.' },
-      { question: 'Can I convert several PNG files at once?', answer: 'Yes. Select multiple PNG images and process them together.' },
-      { question: 'Are images sent to FilePilot?', answer: 'No. Conversion happens locally in your browser.' }
+      { question: 'How do I convert a PNG to JPG?', answer: 'Open the PNG to JPG converter, choose your PNG image, set the quality if needed, start conversion and download the resulting JPEG file.' },
+      { question: 'What happens to transparent PNG areas?', answer: 'JPG does not support transparency. FilePilot fills transparent areas with a white background, so keep the original PNG if you need transparency.' },
+      { question: 'Will converting PNG to JPG make the file smaller?', answer: 'It can reduce file size, especially for photographs, but the result depends on the image and quality setting. Compare the actual output size before replacing the original.' },
+      { question: 'Can I convert several PNG files at once?', answer: 'Yes. Select multiple PNG images and process them together in one session, subject to the browser and current file limits.' },
+      { question: 'Does JPG keep the same image quality as PNG?', answer: 'JPG uses lossy compression and may discard detail. A higher quality setting can reduce visible artifacts, but it cannot make the JPEG identical to the original PNG.' },
+      { question: 'Are images uploaded to FilePilot?', answer: 'No. Conversion happens locally in your browser; the normal tool workflow does not upload or store your source images.' }
     ]
   },
   'webp-to-jpg': {
