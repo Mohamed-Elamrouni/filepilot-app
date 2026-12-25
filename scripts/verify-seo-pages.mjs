@@ -22,6 +22,14 @@ for (const path of ['/', '/pdf/to-pdf/', '/pdf/compress/', '/image/compress/', '
   const urlBlock = sitemap.slice(sitemap.lastIndexOf('<url>', locationIndex), sitemap.indexOf('</url>', locationIndex));
   if (!urlBlock.includes('<lastmod>2026-12-17</lastmod>')) throw new Error(path + ': lastmod is missing or stale.');
 }
+for (const path of ['/contact/', '/pdf/to-text/', '/image/png-to-jpg/']) {
+  const marker = '<loc>https://filepilot.com.ly' + path + '</loc>';
+  const locationIndex = sitemap.indexOf(marker);
+  if (locationIndex < 0) throw new Error(path + ': updated URL is missing from sitemap.');
+  const urlBlock = sitemap.slice(sitemap.lastIndexOf('<url>', locationIndex), sitemap.indexOf('</url>', locationIndex));
+  if (!urlBlock.includes('<lastmod>2026-12-25</lastmod>')) throw new Error(path + ': lastmod is missing or incorrect.');
+}
+
 for (const slug of ['about', 'privacy', 'terms']) {
   const file = join(output, slug, 'index.html');
   await stat(file);
