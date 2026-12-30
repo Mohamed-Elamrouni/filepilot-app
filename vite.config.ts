@@ -136,6 +136,9 @@ function pdfSeoStaticPages(): Plugin {
         page = replaceMeta(page, 'name="description"', legalPage.description);
         page = replaceMeta(page, 'property="og:title"', legalPage.title + ' | FilePilot');
         page = replaceMeta(page, 'property="og:description"', legalPage.description);
+        page = replaceMeta(page, 'property="og:url"', canonical);
+        page = replaceMeta(page, 'name="twitter:title"', legalPage.title + ' | FilePilot');
+        page = replaceMeta(page, 'name="twitter:description"', legalPage.description);
         page = page.replace(/<link\s+rel="canonical"[^>]*>/i, '<link rel="canonical" href="' + canonical + '"/>');
         page = page.replace(/\s*<script type="module"[^>]*><\/script>/i, '');
         page = page.replace(/\s*<link rel="modulepreload"[^>]*>/gi, '');
@@ -184,6 +187,9 @@ function pdfSeoStaticPages(): Plugin {
         page = replaceMeta(page, 'name="description"', info.description);
         page = replaceMeta(page, 'property="og:title"', title);
         page = replaceMeta(page, 'property="og:description"', info.description);
+        page = replaceMeta(page, 'property="og:url"', canonical);
+        page = replaceMeta(page, 'name="twitter:title"', title);
+        page = replaceMeta(page, 'name="twitter:description"', info.description);
         page = page.replace(/<link\s+rel="canonical"[^>]*>/i, '<link rel="canonical" href="' + canonical + '"/>');
         const structuredData = {
           '@context': 'https://schema.org',
@@ -231,6 +237,9 @@ function pdfSeoStaticPages(): Plugin {
         page = replaceMeta(page, 'name="description"', info.description);
         page = replaceMeta(page, 'property="og:title"', title);
         page = replaceMeta(page, 'property="og:description"', info.description);
+        page = replaceMeta(page, 'property="og:url"', canonical);
+        page = replaceMeta(page, 'name="twitter:title"', title);
+        page = replaceMeta(page, 'name="twitter:description"', info.description);
         page = page.replace(/<link\s+rel="canonical"[^>]*>/i, '<link rel="canonical" href="' + canonical + '"/>');
         const structuredData = {
           '@context': 'https://schema.org',
@@ -279,6 +288,9 @@ function pdfSeoStaticPages(): Plugin {
         page = replaceMeta(page, 'name="description"', guide.description);
         page = replaceMeta(page, 'property="og:title"', title);
         page = replaceMeta(page, 'property="og:description"', guide.description);
+        page = replaceMeta(page, 'property="og:url"', canonical);
+        page = replaceMeta(page, 'name="twitter:title"', title);
+        page = replaceMeta(page, 'name="twitter:description"', guide.description);
         page = page.replace(/<link\s+rel="canonical"[^>]*>/i, '<link rel="canonical" href="' + canonical + '"/>');
         page = page.replace(/<script type="module"[^>]*><\/script>/i, '');
         page = page.replace(/<link rel="modulepreload"[^>]*>/gi, '');
